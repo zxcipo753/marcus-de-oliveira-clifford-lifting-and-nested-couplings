@@ -1,0 +1,36 @@
+{
+  "title": "Clifford Obstructions to Orthogonal Squared-Minor Lifting and Nested Plücker Couplings for the Marcus–de Oliveira Conjecture",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "keywords": [
+    "Marcus-de Oliveira conjecture",
+    "normal matrices",
+    "compound matrices",
+    "Clifford algebra",
+    "Plücker coordinates",
+    "determinantal probability measures"
+  ],
+  "description": "We prove that the vector of squared moduli of all minors of a complex unitary matrix need not lie in the convex hull of those of real orthogonal matrices in any order n >= 5. Using a real Clifford-algebra Bessel inequality for pairwise anticommuting minor operators, five selected second minors on a pentagon have squared-modulus sum at most 1 over O(n) for every n >= 5, while an explicit unitary circulant V_5 achieves 27/25, which is sharp among all complex circulants of order five; the unrestricted maximum over U(n) (n >= 5) and all 5x5 contractions lies strictly below 5/4. For Tao's order-six complex Hadamard matrix S_6, we establish the universal identity Z(U) + D(U) = 5 on U(6), the sharp real-orthogonal bounds 1 <= Z(O) <= 5 (equivalently 0 <= D(O) <= 4), an algebraic rank-two characterization of the equality locus Z(O) = 1 together with a smooth 8-dimensional full-support stratum and singularity at signed transpositions, and L^2(S_n) representation-theoretic rank obstructions against single determinant directions. On the determinant conjecture itself, we prove unconditionally in every order n >= 3 that the Marcus-de Oliveira conjecture holds whenever one normal matrix has eigenvalue multiplicities (r, s, 1), via a single spectrum-independent coupling of nested Plücker measures (settling all order-five cases with at most three distinct eigenvalues on either side). For arbitrary three-eigenvalue multiplicities (r, s, t), we characterize spectrum-independent weights by static determinantal thinning, connect the problem to Lyons's disjoint-coupling question, prove feasibility under 3x3 block mixing and for coordinates meeting at most two eigenspaces, exhibit a rational 1/12 obstruction to preserving common eigendirections in three-branch coordinate conditioning, and construct explicit strictly positive weights on all 90 colorings for a Pauli-Fourier flag in U(6) yielding a nonempty open feasible set. Finally, we derive the support Hessian at every rank, classify generic local maxima of determinant support on U(3) and O(3), exhibit an order-three determinant saddle defeating every two-row/two-column curvature, the Laplacian, and every pivot disk, and establish two-eigenvalue local-maxima rigidity in every order.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/marcus-de-oliveira-clifford-lifting-and-nested-couplings/releases/tag/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

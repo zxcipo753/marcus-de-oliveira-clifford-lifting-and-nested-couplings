@@ -1,0 +1,8 @@
+release_v1.0.0/
+__pycache__/
+*.pyc
+*.log
+*.aux
+*.out
+*.toc
+.DS_Store

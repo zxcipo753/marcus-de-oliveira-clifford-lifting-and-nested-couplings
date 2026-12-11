@@ -1,0 +1,38 @@
+{
+  "status": "ALL_EXACT_CHECKS_PASSED",
+  "test_1_clifford_and_n5": {
+    "L_Cayley_O5": "28/135",
+    "L_Cayley_U5": "3098/25589",
+    "L_V5": "27/25"
+  },
+  "test_2_tao_s6_and_equality": {
+    "Z_1_plus_V5": "17/25",
+    "Z_O6": "8473/2025",
+    "exact_Jac_rank_s0": 7,
+    "rank_K_s0": 2
+  },
+  "test_3_rep_rank_obstructions": {
+    "W5_sv_sq": {
+      "0": 5,
+      "1/4": 1,
+      "1/9": 4
+    },
+    "W6_sv": "nine 2s"
+  },
+  "test_4_nested_plucker_rs1": {
+    "exact_flow_221": "1",
+    "schur_pos_eig_sum": "sqrt(13)/2"
+  },
+  "test_5_static_thinning_and_5_4": {
+    "pauli_fourier_64_subsets": "EXACT_ZERO_ERR",
+    "sec2_score": "4/3",
+    "sec3_mix_exact": true,
+    "sec5_concavity_exact": true
+  },
+  "test_6_order3_variational": {
+    "h2_diag": "-3/2",
+    "h2_off": "-6/25",
+    "saddle_Q_series": "2*t**2/3 - 1/3",
+    "subopt_gap_3cycle": "-27*sqrt(37)/37 + 18*sqrt(111)/37"
+  }
+}

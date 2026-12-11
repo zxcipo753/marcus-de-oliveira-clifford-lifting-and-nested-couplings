@@ -1,0 +1,1096 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.5em}
+\setlist[enumerate]{topsep=4pt,itemsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Spin}{Spin}
+\DeclareMathOperator{\Gr}{Gr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\mdo}{Marcus--de Oliveira}
+\title{Clifford Obstructions to Orthogonal Squared-Minor Lifting and Nested Pl\"ucker Couplings for the Marcus--de Oliveira Conjecture}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+\hypersetup{pdftitle={Clifford Obstructions to Orthogonal Squared-Minor Lifting and Nested Pl\"ucker Couplings for the Marcus--de Oliveira Conjecture},pdfauthor={Peiwei Wu and Qian Peng}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that the squared minors of a complex unitary matrix need not be a convex combination of those of real orthogonal matrices in any order \(n\ge5\). Five second minors on a pentagon have sum of squared moduli at most one over the reals, by a Clifford-algebra inequality. A unitary circulant gives \(27/25\), the sharp circulant value. For Tao's matrix of order six we obtain the sharp real separation and describe its equality set. We prove the \mdo{} determinant conjecture in every order when one normal matrix has eigenvalue multiplicities \((r,s,1)\). One coupling of the squared Pl\"ucker coordinates of two nested planes gives the convex coefficients for all eigenvalues simultaneously. For three arbitrary multiplicities we characterize such coefficients by an independent thinning of a random coloring. We construct strictly positive coefficients on an open set of flags of type \((2,2,2)\). Finally, we determine the generic local maxima of determinant support in order three and exhibit a saddle with strictly negative curvature along every elementary two-row or two-column mixing direction and on every pivot disk.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 15A15, 15A45, 15B10, 15A66, 60G55.
+
+\smallskip\noindent\textit{Keywords.} Normal matrix, determinant, compound matrix, Clifford algebra, Pl\"ucker coordinates, determinantal probability measure.
+
+\section{Introduction}\label{sec:intro}
+
+For normal matrices \(A,B\) of order \(n\), denote their eigenvalue lists by
+\(a=(a_1,\ldots,a_n)\) and \(b=(b_1,\ldots,b_n)\), with multiplicities. The
+conjecture of Marcus \cite{Marcus} and de Oliveira \cite{Oliveira} is
+\begin{equation}\label{eq:mdo}
+ \begin{aligned}
+ \det(A+B)&\in\Delta(a,b)=\conv\{z_\pi(a,b):\pi\in S_n\},\\
+ z_\pi(a,b)&=\prod_{i=1}^n(a_i+b_{\pi(i)}).
+ \end{aligned}
+\end{equation}
+Convexity is over \(\R\) in the complex plane. The points \(z_\pi\) are the determinants obtained by matching the two eigenbases. We call them corners, allowing repetitions and points inside the hull. In Fiedler's Hermitian case \cite{Fiedler}, the hull is an interval. Complex eigenvalues require control in every direction of the plane. Early results on prescribed spectra and on order three are due to Bebiano and Queir\'o \cite{BQ} and Bebiano, Merikoski and da Provid\^encia \cite{BMP}. Bebiano and da Provid\^encia \cite{BP} survey the classical cases. The actual determinantal range and its polygonal subregions are studied by Kova\v{c}ec \cite{KovNew}.
+
+Write \(D_a=\diag(a_i)\), \([n]=\{1,\ldots,n\}\), \(a_I=\prod_{i\in I}a_i\), and \(a_\varnothing=1\). Write \(U[I,J]\) for the submatrix with rows \(I\) and columns \(J\), and put \(m_U(I,J)=|\det U[I,J]|^2\) when \(|I|=|J|\). We use the row convention \((P_\pi)_{ij}=\one_{\{j=\pi(i)\}}\). Expansion in the diagonal of \(D_a\), followed by Cauchy--Binet on the principal minors, gives
+\begin{equation}\label{eq:exp}
+ d_U(a,b):=\det(D_a+UD_bU^*)=
+ \sum_{k=0}^n\ \sum_{|I|=|J|=k} a_{I^c} b_J\,m_U(I,J).
+\end{equation}
+The matrices of the \(k\)-minors are the matrices of \(\bigwedge^k U\) in the ordered exterior bases. Each is unitary, so its squared moduli have row and column sums one. Jacobi's identity gives \(m_U(I,J)=m_U(I^c,J^c)\). Indeed the complementary cofactor of \(\bigwedge^k U\) is obtained using \(U^{-1}=U^*\) and \(|\det U|=1\).
+
+Let \(v(U)\) collect the coordinates \(m_U(I,J)\) for \(1\le |I|=|J|<n\). The squared-minor hierarchy consists of the compact convex sets
+\[
+ \mathcal M_n=\conv\{v(P_\pi):\pi\in S_n\}
+ \ \subseteq\ \mathcal O_n=\conv v(O(n))
+ \ \subseteq\ \mathcal U_n=\conv v(U(n)).
+\]
+Only the first set is defined as the convex hull of a finite list. Membership in \(\mathcal M_n\) means that one probability measure on permutations gives all the minor coordinates as probabilities \(\PP(\pi(I)=J)\). Equation \eqref{eq:exp} then gives \eqref{eq:mdo} with the same weights for every spectrum. Conversely such a polynomial identity for independent spectra gives all the minor coordinates by coefficient comparison. Through order three complementary minors reduce this question to the doubly stochastic matrix \((|U_{ij}|^2)\). The Birkhoff decomposition follows by choosing a perfect matching in its positive support (row and column sums give Hall's inequalities), subtracting the least matched entry along the matching and iterating on the normalized remainder. Thus all three hulls agree through order three. Drury's compound-matrix example \cite{DruryComp} shows that universal permutation weights can already fail in order four.
+
+Zheng's October 2026 preprint \cite[Theorems~1.1 and~1.2]{Zheng} proves \eqref{eq:mdo} in order four and represents \(v(U)\) there by a convex combination of two real orthogonal minor vectors. In a preprint dated December 8, 2026, Eriksson \cite[Theorem~1.2 and Table~1]{Eriksson} proved that Tao's complex Hadamard matrix gives \(\mathcal O_n\subsetneq\mathcal U_n\) in all orders \(n\ge6\), and explicitly left order five open. He also gave an affine-permutation representation for the Fourier matrix of order five. In Section~\ref{sec:five} a five-term inequality answers the order-five question and holds in every larger real orthogonal group. The real bound is one, while the separating circulant attains \(27/25\), the greatest value among circulants. The separation itself is unconditional. Calling five the \emph{first} failure uses Zheng's equality \(\mathcal O_4=\mathcal U_4\).
+
+The distinction between the two inclusions matters even at a single matrix. At our order-five witness a linear functional of second minors exceeds its real orthogonal maximum, yet the determinant lies strictly inside its permutation polygon for an open set of simple spectra. Section~\ref{sec:tao} quantifies this distinction on permutations by bounding the distance from each separating functional to a single determinant support direction. For the Tao second- and third-minor sums it proves \(Z+D=5\) on \(U(6)\) and \(Z\ge1\) on \(O(6)\), while \(Z(S_6)=0\). The real equality set has an eight-dimensional transverse stratum and a singular point.
+
+Our positive result uses the repeated eigenvalues in a different way. If just one eigenvalue occupies a line and the remaining eigenvalues take two values, moving the eigenvalue on that line makes the determinant affine. A common coupling of the two endpoint Pl\"ucker laws gives the coefficients of this interpolation (Theorem~\ref{th:singleton}). The adjacent-rank domination behind the coupling is due to Lyons \cite{Lyons}. This gives all order-five spectra with at most three distinct values in either matrix, for an arbitrary normal partner. Of the two three-value types, \((3,1,1)\) already falls under Kova\v{c}ec's theorem for an eigenvalue of multiplicity \(n-2\) \cite{Kov}. The remaining type is \((2,2,1)\). For the Hermitian--normal problem we give a finite form of Shitov's elimination \cite{Shitov}. It extends the two-circle case of Drury \cite{DruryEH,DruryU} to exceptional eigenvalues lying on a second circle after real eigenvalues have been removed. The deduction with four arbitrary exceptional points uses Zheng's Theorem~C.1 as the base of Shitov's Theorem~19.
+
+When the varying eigenspace has dimension greater than one, the endpoint coupling leaves intermediate coefficients undetermined. Section~\ref{sec:static} identifies them with the law of a fair independent thinning. This strengthens the three prescribed projection marginals in Lyons's disjoint-coupling question \cite[\S10, Question~10.1]{Lyons}. We construct a positive solution on an open subset of \(U(6)\) and an obstruction to a natural coordinate induction. Section~\ref{sec:variation} treats the support function directly, in the variational setting of Mulero-Mart\'inez \cite{Mulero}. It proves rigidity for local maxima in order three and for a two-value spectrum in every order. The unrestricted determinant problem in orders \(n\ge5\) remains open.
+
+\section{Five second minors and the real Clifford bound}\label{sec:five}
+
+For an orthogonal matrix, a minor is a coefficient of a rotation on exterior powers. To bound several such coefficients at once, we realize them as inner products against a single unit vector in a real Clifford algebra. Odd intersection parity makes the test vectors orthogonal.
+
+\begin{lemma}[Clifford Bessel inequality]\label{lem:cliff}
+Let \((I_j,J_j)\) be pairs of \(k\)-subsets of \([n]\). If
+\(|I_j\cap I_l|+|J_j\cap J_l|\) is odd whenever \(j\ne l\), then
+\(\sum_j m_O(I_j,J_j)\le1\) for every \(O\in O(n)\).
+\end{lemma}
+\begin{proof}
+Use the real Clifford algebra with \(e_i^2=1\) and \(e_i e_j=-e_j e_i\) for \(i\ne j\). Its ordered monomials \(e_I\), including \(1\), are orthonormal for the real inner product \(\langle x,y\rangle=\operatorname{scal}(x^\dagger y)\), where \(\dagger\) reverses products and \(\operatorname{scal}\) extracts the scalar part. Multiplication of two blades gives the blade on their symmetric difference with sign \((-1)^{\#\{(i,j)\in I\times J:i>j\}}\). Left or right multiplication by \(e_i\) is an orthogonal involution. Multiplication on either side by a real unit vector is therefore self-adjoint and squares to one.
+
+A row sign permits us to assume \(\det O=1\). Successively reflecting \(Oe_1\) to \(e_1\) and working in its orthogonal complement writes \(O\) as an even product of hyperplane reflections. Since \(xwx=2\langle x,w\rangle x-w\) for a unit vector \(x\), the corresponding product \(s\) of unit vectors satisfies \(Ow=sws^{-1}\) and \(\|s\|=1\). The \(e_I\)-coefficient of \(s e_J s^{-1}\) is \(\det O[I,J]\), by antisymmetrizing the product of the orthogonal vectors \(Oe_j\).
+Define \(T_{I,J}u=e_Iu e_J^{-1}\). It is an orthogonal involution because \(e_I^2=e_J^2=(-1)^{k(k-1)/2}\). Right multiplication of both arguments by \(e_Js^{-1}\) gives
+\begin{equation}\label{eq:cliff}
+ \langle s,T_{I,J}s\rangle=\langle s e_Js^{-1},e_I\rangle=\det O[I,J].
+\end{equation}
+Interchanging two left blades incurs sign \((-1)^{k^2-|I_j\cap I_l|}\), and the analogous sign occurs on the right. Thus distinct \(T_j\) anticommute. Then \(T_jT_l\) is skew-adjoint and the vectors \(T_js\) are orthonormal. Apply Bessel's inequality to \(s\).
+\end{proof}
+
+Index five coordinates by \(\mathbb F_5\) and set
+\[
+ \begin{gathered}
+ E_m=\{m-1,m+1\},\qquad F_m=\{m-2,m+2\},\\
+ L(U)=\sum_m m_U(E_m,F_m),\qquad L^{\mathrm t}(U)=L(U^{\mathsf T}).
+ \end{gathered}
+\]
+The two systems of pairs are pentagons. Distinct \(E\)-pairs meet for center differences \(\pm2\) and distinct \(F\)-pairs for differences \(\pm1\). This supplies exactly one common index on the two sides of any two selected minors. Complex circulant phases can meanwhile make the same minor large at all five centers.
+
+\begin{theorem}[Order-five separation]\label{th:five}
+Both \(L\) and \(L^{\mathrm t}\) have maximum one on \(O(n)\), \(n\ge5\), using the indicated five coordinates. Let \(\zeta=\exp(2\pi\ii/5)\), \(\omega=\exp(2\pi\ii/3)\), and \(F_5=(\zeta^{jk}/\sqrt5)_{j,k\in\mathbb F_5}\). Then
+\[
+ V_5=F_5\diag(1,\omega,\omega^2,\omega^2,\omega)F_5^*,
+ \qquad L(V_5)=L^{\mathrm t}(V_5)=27/25.
+\]
+Consequently \(\mathcal O_n\subsetneq\mathcal U_n\) for all \(n\ge5\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:cliff} gives both real bounds. The permutation \(j\mapsto2j\) exchanges \(E_0\) and \(F_0\) and attains them. Write \((V_5)_{ij}=v_{i-j}\). From \(\zeta+\zeta^{-1}=(\sqrt5-1)/2\) and \(\zeta^2+\zeta^{-2}=-(\sqrt5+1)/2\) one obtains
+\[
+ v_0=-1/5,\qquad v_{\pm1}=(3+\ii\sqrt{15})/10,\qquad
+ v_{\pm2}=(3-\ii\sqrt{15})/10 .
+\]
+In the displayed orders of \(E_m,F_m\), each determinant is \(v_1^2-v_2^2=3\ii\sqrt{15}/25\). Symmetry gives the transposed value. Thus \(L+L^{\mathrm t}\) is at most two over the reals and equals \(54/25\) at \(V_5\). The same functional separates \(v(V_5\oplus I_{n-5})\) from the real hull.
+\end{proof}
+
+The Fourier matrix itself admits a shortest possible permutation representation. Give each affine map \(j\mapsto sj+t\), \(s=1,2\), \(t\in\mathbb F_5\), weight \(4\sin^2(\pi s/5)/25\). The identity \(\sin^2(\pi/5)+\sin^2(2\pi/5)=5/4\) normalizes the weights, and each singleton image is uniform. For two prescribed unordered pairs with nonzero differences \(d,e\), exactly one slope is \(\pm e/d\) and its translation is unique. Since \(d^2=\pm1\) in \(\mathbb F_5\), its weight is \(4\sin^2(\pi de/5)/25\), the squared Fourier minor by direct expansion. Complementation gives every other order. For \(F_5\) a fixed pair has ten possible images of positive probability, so ten permutations are necessary. This reduces the support of the affine law of \cite{Eriksson}.
+
+\begin{proposition}[Transposition]\label{prop:transpose}
+\(L(U)=L^{\mathrm t}(U)\) for every \(U\in U(5)\).
+\end{proposition}
+\begin{proof}
+On pairs put \(T_{IJ}=m_U(I,J)\), on vertices \(B_{ij}=|U_{ij}|^2\), and set \((Af)_{\{i,j\}}=f_i+f_j\). Summing two-row squared minors over column pairs containing \(j\) gives the sum of the two squared row entries in column \(j\), by expanding and using row orthogonality. Thus \(TA=AB\) and, by transposition, \(T^{\mathsf T}A=AB^{\mathsf T}\). The image of \(A\) and its orthogonal complement reduce \(T\). In pair coordinates \((E_m,F_m)\) the coefficient matrix of \(L-L^{\mathrm t}\) acts by \((u,v)\mapsto(v,-u)\). In translation frequency \(k\) the image of \(A\) is the complex line of real direction \((2\cos(2\pi k/5),2\cos(4\pi k/5))\). The skew map exchanges this line and its perpendicular. Both diagonal compressions vanish, so its Frobenius pairing with \(T\) vanishes.
+\end{proof}
+
+\subsection{The sharp circulant problem}
+
+\begin{theorem}\label{th:circ}
+Among all complex unitary circulants of order five, \(L\) has maximum \(27/25\).
+The maximizing Fourier diagonals are the cyclic shifts of
+\(\eta(1,\omega,\omega^2,\omega^2,\omega)\) and of its conjugate, \(|\eta|=1\).
+For any \(5\times5\) complex matrix \(H\),
+\begin{equation}\label{eq:radial}
+ \left.\frac{d}{d\epsilon}L(V_5(I+\epsilon H))\right|_{\epsilon=0}
+ =\frac{2L(V_5)}3\Re\bigl(\tr H+(F_5^*HF_5)_{00}\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let \(z_j\) be the five Fourier eigenvalues and put \(v_k=\frac15\sum_j z_j\zeta^{jk}\).
+Each selected minor is \(v_1v_{-1}-v_2v_{-2}\). Combining the two orders of each pair in this product gives
+\[
+ v_1v_{-1}-v_2v_{-2}=\frac{\sqrt5}{25}q(z),\qquad
+ q(z)=\sum_{j<k}\chi(j-k)z_j z_k,
+\]
+where \(\chi(\pm1)=1\), \(\chi(\pm2)=-1\). In particular \(L=|q|^2/25\).
+Write \(z_1,z_4=Xe^{\pm\ii p}\), \(z_2,z_3=Ye^{\pm\ii h}\), with
+\(a=\cos p,b=\cos h\ge0\) by choice of the signs of \(X,Y\). Then
+\[
+ q=2z_0(Xa-Yb)+Y^2-X^2-4XY\sin p\sin h.
+\]
+Put \(t=|\Re(X\bar Y)|\), \(w=(a^2+b^2)/2\). After division by \(XY\), the last two terms have perpendicular real and imaginary directions. Using \(ab\le w\) and \((1-a^2)(1-b^2)\le(1-w)^2\), we obtain
+\begin{equation}\label{eq:circ-envelope}
+ |q|/2\le \sqrt{2(1+t)w}+\sqrt{1-t^2+4(1-w)^2}.
+\end{equation}
+The second radical is the maximum, for \(0\le v\le1\), of
+\(\sqrt{1-t^2}\sqrt{1-v^2}+2v(1-w)\). For fixed \(t,v\) the resulting expression is a concave quadratic or a linear function of \(\sqrt w\). Its maximum cannot occur at zero. At \(w=1\) it is bounded by
+\(\sqrt{2(1+t)}+\sqrt{1-t^2}=2(1+u)\sqrt{1-u^2}\), \(u=\sqrt{(1-t)/2}\).
+Differentiating gives the unique maximum \(3\sqrt3/2\) at \(u=1/2\).
+
+At an interior maximum \(\sqrt w=\sqrt{2(1+t)}/(4v)\), so
+\(1/(2\sqrt2)\le v\le1\). Maximizing over the unit vector
+\((t,\sqrt{1-t^2})\) bounds \eqref{eq:circ-envelope} by
+\[
+ 2v+\frac1{4v}+\sqrt{\frac1{16v^2}+1-v^2}\ \le\ \frac{3\sqrt3}2 .
+\]
+Indeed \(6\sqrt3v-1-8v^2>0\) at both endpoints and hence on the interval. After squaring, the difference between the two sides of the required polynomial inequality factors as
+\[
+ (6\sqrt3v-1-8v^2)^2-(1+16v^2-16v^4)
+ =80v(v-\sqrt3/2)^2(v-\sqrt3/5)\ge0 .
+\]
+Interior equality forces \(v=\sqrt3/2\). Equality on the quarter circle then gives \(t=1/2\), hence \(w=1/4\) and \(a=b=1/2\) by equality in \(ab\le w\). Endpoint equality has \(w=1\) and \(a=b=1\).
+
+Any frequency can serve as the center. If the interior case occurred at every center, each pair \(j,k\) viewed about its midpoint would have \(|z_j+z_k|=1\), or \(\Re(z_j\bar z_k)=-1/2\). This would give \(|\sum_jz_j|^2=5-10<0\). Center an endpoint case at zero. Then \(z_1=z_4=X,\ z_2=z_3=Y\), and \(q=(X-Y)(2z_0-X-Y)\). With \(u=|X+Y|/2\), its modulus is at most \(4(1+u)\sqrt{1-u^2}\). Equality at \(3\sqrt3\) requires \(u=1/2\) and \(z_0=-(X+Y)\), so \(\{X,Y\}=\{z_0\omega,z_0\omega^2\}\). These choices give equality, as do their shifts.
+
+For the differential, conjugation by the cyclic shift fixes \(V_5\) and \(L\). Averaging \(H\) under this shift leaves just its Fourier diagonal. At the indicated phases the logarithmic derivatives \(z_j\partial_j q/q\) are \(2/3\) at zero and \(1/3\) at every other position. The first is \(2z_0/(2z_0-X-Y)\). Reflection equates the two derivatives in each other pair, and the sum for the \(X\)-pair is
+\(X/(X-Y)-X/(2z_0-X-Y)=2/3\). The \(Y\)-pair gives its complex conjugate, also \(2/3\). Differentiation of \(|q|^2/25\) gives \eqref{eq:radial}.
+\end{proof}
+
+\subsection{Contractions and the unrestricted maximum}
+
+\begin{theorem}[Ambient dimension and the unrestricted bound]\label{th:ambient}
+The maximum of \(L\) on the closed operator-norm unit ball in \(M_5(\C)\) and on each \(U(n)\), \(n\ge5\), has a common value \(M\). It satisfies
+\[
+                         27/25\ \le M < 5/4 .
+\]
+\end{theorem}
+\begin{proof}
+Write a contraction as \(P\diag(s_j)Q^*\) by singular value decomposition. Its vector of five selected minors is separately affine in the \(s_j\), by Cauchy--Binet. Replace the \(s_j\) independently by unimodular scalars of means \(s_j\), for instance signs with probabilities \((1\pm s_j)/2\). The minor vector is the mean of the resulting unitary minor vectors. Convexity of squared norm bounds \(L\) by the maximum on \(U(5)\). A five-coordinate corner of a larger unitary is contractive, and every order-five unitary occurs as such a corner. The sets are compact and Theorem~\ref{th:five} gives the lower bound.
+
+For the upper bound fix \(U\in U(5)\), set \(B_{ij}=|U_{ij}|^2\), and write \(d_j=B_{jj}\). For \(n=m\pm1\) the rectangles \(E_m\times F_m,E_n\times F_n\) share a column. Let \(p_{mn}\) be the mass of that column in the first rectangle. For \(n=m\pm2\) use the mass of their common row in the first rectangle. The common index is \((m+n)/2\) in \(\mathbb F_5\). At that index the two rectangles cover exactly the four off-diagonal cells. The total mass of a rectangle can be computed by either pair of margins. Hence
+\begin{align}
+ p_{mn}+p_{nm}&=1-d_{(m+n)/2},&
+ p_{m,m+1}+p_{m,m-1}&=p_{m,m+2}+p_{m,m-2}. \label{eq:marg5}
+\end{align}
+Hadamard's row and column bounds, averaged, give
+\[
+  L(U)\le F(p):=\frac12\sum_m
+   \bigl(p_{m,m+1}p_{m,m-1}+p_{m,m+2}p_{m,m-2}\bigr).
+\]
+
+For fixed diagonal \(d\) this quadratic form is concave on the affine space \eqref{eq:marg5}. Indeed a difference \(h\) is alternating. Write \(a_m=h_{m,m+1}\), \(b_m=h_{m,m+2}\). Balance gives \(a_m-a_{m-1}=b_m-b_{m-2}\). Subtracting means gives \(\widetilde a_m=\widetilde b_m+\widetilde b_{m-1}\). In
+\(-2F(h)=\sum_m(a_ma_{m-1}+b_mb_{m-2})\), the contribution of the centered terms is
+\[
+ \sum_m\bigl(\widetilde b_m^2+
+ 2\widetilde b_m\widetilde b_{m-1}+2\widetilde b_m\widetilde b_{m-2}\bigr)
+ =\Bigl(\sum_m\widetilde b_m\Bigr)^2=0,
+\]
+as the two cyclic distances exhaust all unordered pairs. Thus \(F(h)=-5(\bar a^2+\bar b^2)/2\le0\).
+
+The expression \(F\) increases weakly with each off-diagonal cell of \(B\).
+Subtract the same amount from two positive diagonal entries and add it at the two opposite off-diagonal positions. This preserves double stochasticity. Repeatedly canceling a smaller diagonal entry against a larger one leaves at most one positive entry, say \(d_0=d\), allowing \(d=0\). These auxiliary matrices need only be doubly stochastic. Average \(p\) on this slice under multiplication of all indices by \(2\) in \(\mathbb F_5\). This preserves \eqref{eq:marg5} and \(F\) before averaging, and concavity bounds the original \(F\) by its averaged-array value. For \(m\ne0\) the averaged entries are
+\[
+ \begin{gathered}
+ p_{0m}=u,\qquad p_{m0}=1-u,\qquad p_{m,-m}=c=(1-d)/2,\\
+ p_{m,2m}=b,\qquad p_{m,m/2}=1-b .
+ \end{gathered}
+\]
+The balance equation at \(m\) gives \(2b=c+u\), since \(0,2m\) and \(-m,m/2\) are the two pairs of opposite neighbors of \(m\). Consequently
+\[
+ F=u^2+2\bigl((1-u)b+c(1-b)\bigr)
+   =\frac54-d(1-u)-\frac{d^2}4\le\frac54 .
+\]
+
+We exclude equality. If at least three diagonal entries were positive, reserve a largest one. Make a sufficiently small positive transfer between every pair of the other positive entries, keeping them positive but strictly below the reserved entry. Cancel pairs among these other entries until at most one remains, then cancel that one against the reserved entry. This leaves \(d>0\), giving strict inequality. A lone positive entry or two unequal ones also leave \(d>0\).
+
+If exactly two equal positive entries occur, label their positions \(0,1\). This is legitimate by translation, negation and doubling followed by transposition, which preserve \(F\) and exchange the roles of \(E,F\) when needed. Canceling the two entries increases the cells \((0,1),(1,0)\). For \(F\) to remain \(5/4\), the other row mass and the other column mass in each affected rectangle must have been zero. The cell \((0,1)\) lies in block \(4\) with rows \(3,0\) and columns \(2,1\). The cell \((1,0)\) lies in block \(2\) with rows \(1,3\) and columns \(0,4\). Thus all off-diagonal entries of row \(3\) vanish. Its diagonal entry also vanishes, contradicting its unit sum.
+
+Suppose finally that the original diagonal is zero and \(L=5/4\). Equality in each Hadamard bound makes both the rows and the columns of each selected block orthogonal. The inner product of full rows \(m-1,m+1\) therefore receives zero contribution from \(F_m\) and from the two diagonal positions. Its only remaining term gives \(U_{m-1,m}\overline{U_{m+1,m}}=0\). The column argument gives \(\overline{U_{m,m-2}}U_{m,m+2}=0\). At most five entries at either cyclic distance can be nonzero, for a total of at most ten.
+
+Each connected component of the bipartite support graph of a unitary has as many rows as columns, since its submatrix is isometric in both directions. A vertex of degree one splits off a scalar unitary. In a component of order \(k\ge4\) all degrees are thus at least two. If all its rows have degree at least three, the full support has at least \(3k+5-k>10\) entries. Otherwise a row meets just two columns. Those columns have identical supports since another row cannot meet that row only once. If both have degree two they form an isolated unitary block on two rows. Otherwise each has degree at least three, so there are at least \(2k+2+(5-k)>10\) entries. All components consequently have order at most three.
+
+Each such block admits a permutation law for all squared minors by the argument in Section~\ref{sec:intro}. Choose the block bijections independently, undoing the independent row and column reorderings. Unequal row and column counts in any block give a zero minor and an impossible matching event. Equal counts give products on both sides. At most one of the events \(\pi(E_m)=F_m\) can hold, because the two intersection patterns disagree. Thus \(L\le1\), a contradiction. Compactness now makes the upper bound strict.
+\end{proof}
+
+At a maximizing contraction the argument by singular values yields more. For \(s_j<1\) choose independent circle measures with positive densities and means \(s_j\) (the Poisson kernels), and for \(s_j=1\) choose a point mass. Equality in the squared-norm inequality makes the minor vector constant almost surely, hence on the whole completion torus by continuity and on its polydisk by polynomial uniqueness. In contrast, \eqref{eq:radial} is strictly negative for \(H=-K\) with \(0\ne K\succeq0\), and vanishes on skew-Hermitian \(H\). Thus \(V_5\) is stationary on the full group. If its row- and column-phase orbits and their conjugates exhaust the unitary maximizers, every maximizing contraction is unitary, since a smaller singular value would give a completion with a flat inward direction. A unitary corner splits off in any larger unitary by its row and column norm equations. The global classification in this implication remains open.
+
+The two weighted pentagons give an independent constraint on the individual minors. It also indicates what is gained by tracking individual cells in \eqref{eq:marg5}. For a contraction put \(x_m=m_U(E_m,F_m)\), \(S=\sum_m x_m\). Weight each edge \(E_m\) of the row pentagon and \(F_m\) of the column pentagon by \(\sqrt{x_m}\). Both symmetric adjacency matrices have norm at most one. Indeed if \(p_i,p_j\) are the squared row masses in a block on rows \(i,j\), then \(2\sqrt{x_m}|y_iy_j|\le p_i|y_i|^2+p_j|y_j|^2\) by Hadamard and the arithmetic-geometric mean inequality. Incident blocks use disjoint columns, so summation bounds the absolute quadratic form by \(\|y\|^2\) on both pentagons. For either adjacency \(C\), \(\det(I-C)\ge0\). Its expansion has only single transpositions, disjoint pairs of transpositions and the two oriented pentagons besides the identity. Each pair of edge labels is disjoint in exactly one pentagon. Addition gives
+\[
+ 2(S-1)\le\sum_{m<l}x_m x_l-4\sqrt{\prod_m x_m}.
+\]
+The trace of either squared adjacency gives \(2S\le5\). If \(S\ge5/4\), the right side of the last display is at most \(3S^2/8\). Indeed, with \(p_m=x_m/S\) this amounts to
+\[
+       \sum_m p_m^2+8\sqrt S\,\sqrt{\prod_m p_m}\ \ge\ 1/4 .
+\]
+On the boundary of the probability simplex this follows from Cauchy--Schwarz on at most four coordinates. At the uniform point the inequality is strict. At an interior minimum the positive coordinates solve \(2p+4\sqrt{S\prod_m p_m}/p=\lambda\). If two distinct values \(a<b\) occur then \(ab=2\sqrt{S\prod_m p_m}\). Two occurrences of \(a\) could be varied as \(a+t,a-t\), giving second derivative \(4-4b/a<0\). With only one \(a\) the product identity gives \(a=4S b^2>b\), as \(b>1/5\). Thus equality requires four equal positive coordinates on the boundary. It follows that \((3S-4)(S-4)\ge0\), hence \(S\le4/3\).
+
+The two adjacency constraints themselves admit \(S=4/3\) when one edge is missing and the other four have \(x_m=1/3\). Both pentagons become paths with positive eigenvector \(y=(1/2,\sqrt3/2,1,\sqrt3/2,1/2)\) of eigenvalue one in path order. Such data cannot come from a contraction. Equality in the quadratic-form estimate forces the mass at the \(i\)-end of each active edge \(ij\) to be \(\sqrt{x_m}\,y_j/y_i\), by equality in Hadamard and in the arithmetic-geometric mean. A label adjacent to the missing row edge is an end edge on the row path and an interior edge on the column path. The same block would thus have squared Frobenius norm \(1+1/3=4/3\) by rows and \(2/3+1/2=7/6\) by columns. The full margin argument in Theorem~\ref{th:ambient} exploits these simultaneous block constraints before reaching the path case.
+
+\section{The Tao inequalities and their equality set}\label{sec:tao}
+
+\subsection{Two incidence systems on six points}
+Write Tao's unitary matrix \cite{Tao} as \(S_6=(\omega^{h_{ij}}/\sqrt6)_{0\le i,j\le5}\), where
+\[
+ h=\begin{pmatrix}
+ 0&0&0&0&0&0\\0&0&1&1&2&2\\0&1&0&2&2&1\\
+ 0&1&2&0&1&2\\0&2&2&1&0&1\\0&2&1&2&1&0
+ \end{pmatrix}.
+\]
+For a row edge \(e=\{r,s\}\), let \(M_e\) pair columns with the same value of \(h_{rj}-h_{sj}\) in \(\mathbb F_3\). Each value occurs twice, giving both row orthogonality and the following table. The column analogue \(M'_\ell\) also consists of perfect matchings, by symmetry. We abbreviate \(\{i,j\}\) by \(ij\).
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+\(e\)&\(M_e\)&\(e\)&\(M_e\)&\(e\)&\(M_e\)\\
+\midrule
+01 & 01, 23, 45 & 12 & 04, 13, 25 & 25 & 03, 12, 45\\
+02 & 02, 15, 34 & 13 & 05, 12, 34 & 34 & 02, 13, 45\\
+03 & 03, 14, 25 & 14 & 03, 15, 24 & 35 & 04, 15, 23\\
+04 & 04, 12, 35 & 15 & 02, 14, 35 & 45 & 01, 25, 34\\
+05 & 05, 13, 24 & 23 & 01, 24, 35 & 24 & 05, 14, 23\\
+\bottomrule
+\end{tabular}
+\caption{Column matchings for the fifteen row edges of Tao's matrix.}\label{tab:match}
+\end{table}
+
+The 45 positions \((e,\ell)\) with \(\ell\in M_e\) are exactly \(Z_2(S_6)\), the zero second minors. Let \(\mathrm{Big}_3(S_6)\) be the positions attaining the squared Hadamard bound \(1/8\) for a third minor. For a matrix \(U\) on these coordinates define
+\[
+ Z(U)=\sum_{e}\sum_{\ell\in M_e}m_U(e,\ell),\qquad
+ D(U)=\sum_{(I,J)\in\mathrm{Big}_3(S_6)}m_U(I,J).
+\]
+
+\begin{lemma}\label{lem:big}
+There is a bijection \(\Phi\) from the ten unordered row bipartitions into triples to the ten such column bipartitions. The big positions over either row half are the two halves of its image. An edge \(e\) lies within a row half exactly when all edges of \(M_e\) cross the image bipartition.
+\end{lemma}
+\begin{proof}
+For a triple \(I=\{r,s,t\}\) associate to column \(j\) the point
+\((x_j,y_j)=(h_{sj}-h_{rj},h_{tj}-h_{rj})\) of \(\mathbb F_3^2\). Repetition would make three rows agree in their difference on a column pair, contrary to \(M'_\ell\) being a matching. On the six points each of \(x,y,y-x\) takes every value twice. On the missing three points each takes every value once. The missing points thus form the graph of a permutation of \(\mathbb F_3\), necessarily \(y=ux+b\) with \(u=\pm1\), and \(y-x\) forces \(u=-1\). The six points form two parallel lines of slope \(-1\). Pairs agreeing in \(x,y\) or \(y-x\) give precisely the nine edges across the lines, since those are the other three directions in the affine plane. These are the three matchings belonging to the three row edges of \(I\).
+
+A selected triple of columns attains the Hadamard bound exactly when the three restricted rows are mutually orthogonal. Three cube roots sum to zero exactly when they are distinct. The columns must therefore contain no matching edge, which leaves precisely the two lines. Jacobi complementation gives the same partition for \(I^c\), and the column argument gives the inverse map. There are \(10\cdot4=40\) big positions. If \(e\) is internal, its matching crosses the column split by the nine-edge description. There are four row bipartitions internal to \(e\), and \(2^3/2=4\) unordered splits transversal to \(M_e\), giving the converse.
+\end{proof}
+
+\begin{theorem}[Sharp Tao bounds]\label{th:tao}
+Every \(U\in U(6)\) satisfies \(Z(U)+D(U)=5\). On \(O(6)\) the sharp bounds are \(1\le Z\le5\) and \(0\le D\le4\). At \(S_6\) the pair \((Z,D)\) is \((0,5)\). The same forty-term form \(D\) is at most four on \(O(n)\) for all \(n\ge6\). In the peripheral cyclic order specified below, \(D(1\oplus U)=4L(U)\) for \(U\in U(5)\).
+\end{theorem}
+\begin{proof}
+For a row triple \(I\) and a column pair \(\ell\),
+\begin{equation}\label{eq:marg6}
+ \sum_{J\supset\ell,\ |J|=3}m_U(I,J)=\sum_{e\subset I,\ |e|=2}m_U(e,\ell).
+\end{equation}
+Indeed put \(R=U[I,:]\) and take the coefficient of \(\prod_{j\in\ell}t_j\) in \(\det(R\diag(1+t_j)R^*)\). Cauchy--Binet gives the left side. Using \(RR^*=I\), the coefficient is the Gram determinant of the two columns of \(R\), giving the right side. Also \(\sum_Jm_U(I,J)=1\).
+A column triple contains three edges internal to \(\Phi(I)\) if it is a half, and one otherwise (we write \(\Phi(I)\) for the image of its split). Subtracting one and dividing by two gives its big-position indicator. Sum over \(I,J\) and use \eqref{eq:marg6}. The constant contribution is \(-10\). The coefficient on \((e,\ell)\) is half the number of \(I\supset e\) for which \(\ell\) is internal to \(\Phi(I)\). This is zero for \(\ell\in M_e\). Otherwise the two endpoints of \(e\) have distinct partners in \(M'_\ell\), outside \(e\). Exactly two choices of the third row avoid both partners, equivalently avoid any internal \(M'_\ell\) edge, which is the required condition by the nine-edge description. Thus \(D=-10+\sum_{e,\ell\notin M_e}m_U(e,\ell)=5-Z\).
+
+Fix halves \(S,T\) of a row bipartition and its image. The nine other row splits have unique representatives \(S_e=S\triangle e\) for cross edges \(e\) of \(S\). Likewise their images are represented by \(T_{\alpha(e)}=T\triangle\alpha(e)\). We claim \(\alpha(e)\) is the unique edge of \(M_e\) crossing \(T\). The number of crossing edges in a matching on two triples is odd, and is less than three for this \(e\) by Lemma~\ref{lem:big}. Delete the endpoints of \(e\) from their respective row halves, leaving two edges \(f,g\). They remain internal after the switch. Their matchings are transversal to both column splits. To remain transversal when two opposite vertices switch sides, a matching must pair the switched vertices together. Thus \(M'_{\alpha(e)}\) contains \(f,g\), and its remaining edge is \(e\).
+
+Two incident cross edges have matchings with no edge in common. If their unique crossing column edges shared a vertex, both matchings would pair the other two vertices in that half, an impossibility. In \(K_{3,3}\) each edge has four incident and four disjoint other edges. Bijectivity thus exchanges incidence and disjointness in both directions. Take the ten pairs of triples
+\[
+ (S,T^c),\qquad (S_e,T_{\alpha(e)})\quad(e\text{ crossing }S).
+\]
+For two switches the row intersection has size two for incident edges and one otherwise, and the column intersection has the other size. For the base and a switch the sizes are two and one. The sum is always three. Lemma~\ref{lem:cliff} bounds their total by one. Complementing all column triples, all row triples, or both gives three further such bounds: the intersection of two complemented triples has the original size in six points. These four collections exhaust the forty big positions. This proves \(D\le4\) even in a larger real orthogonal group, whereas \(D(S_6\oplus I_{n-6})=40/8=5\). In six dimensions use \(Z=5-D\) and positivity for the remaining bounds.
+
+The identity has \(Z=5\). The permutations \((01)\) and \((01)(23)\) each have just one counted edge, namely \(01\), by Table~\ref{tab:match}. A real coordinate rotation in rows \(2,3\) at \(P_{(01)}\) interpolates each squared minor between these permutations with weights \(\cos^2 t,\sin^2 t\). A minor involving both or neither rotated row has constant modulus. For just one rotated row the two permutation terms have distinct column supports. This gives a circle at \(Z=1\). At \(S_6\) the definition gives \(Z=0\).
+
+Distinguish vertex \(0=\star\), and relabel \(1,2,5,4,3\), in that order, by \(\mathbb F_5\). On the peripheral square the off-diagonal exponents are \(1\) at distance one and \(2\) at distance two. The partners of \(\star\) in \(M_{\star i},M_{\star j},M_{ij}\) are \(i,j,(i+j)/2\), respectively, because at the midpoint the last two cyclic row exponents coincide. Thus for the row \(\{\star,i,j\}\) the big column triple containing \(\star\) uses the two peripheral indices outside those three partners. This exchanges \(E_m,F_m\). At \(1\oplus U\) a row triple containing \(\star\) has zero minor on columns omitting \(\star\). Complementation and Proposition~\ref{prop:transpose} now give \(D(1\oplus U)=2(L(U)+L^{\mathrm t}(U))=4L(U)\). In particular \(D(1\oplus V_5)=108/25\) and \(Z(1\oplus V_5)=17/25\).
+\end{proof}
+
+\subsection{Equality as a rank condition}
+Each of the four bounds just used is a Bessel inequality. Their equality conditions are a priori separate. On the real spin space one of them forces the other three. This makes it possible to recognize equality from the second minors themselves and to compute the dimension at a regular equality point.
+
+Let \(C\) be the even Clifford algebra of the five peripheral vectors, with reversal \(x\mapsto x^\dagger\) as adjoint. Its dimension is \(16\). Let \(I\) be the oriented peripheral volume, \(J=e_\star I\), and \(\gamma_j=I e_j\). Then \(I^2=1\), \(J^2=-1\), and \(J\) commutes with every even six-dimensional blade. Write this even algebra as \(C\oplus\ii C\), with \(\ii=J\), and \(\bar z=x-\ii y\) for \(z=x+\ii y\). The self-adjoint four-blades \(\gamma_j\) satisfy \(\gamma_i\gamma_j+\gamma_j\gamma_i=2\delta_{ij}\). Write \(\gamma_a=\sum a_j\gamma_j\). Define a complex-linear orthogonal map \(H\) on the peripheral even blades by
+\[
+ H(e_K)=(-1)^{N(K)}e_K,\qquad
+ N(K)=\#\{\{i,j\}\subset K:i-j=\pm2\}.
+\]
+It fixes \(1\), sends \(\gamma_j\) to \(-\gamma_j\), and its restriction \(h\) to bivectors multiplies edges of cyclic distances one and two by \(+1\) and \(-1\), respectively.
+
+For \(O\in SO(6)\), let \(s\) be a spin lift as in \eqref{eq:cliff} and set \(z=H(s)\). We use ten real operators on \(C\oplus\ii C\), indexed by two copies of the peripheral vertices, given by
+\[
+ T_j z=\gamma_j\bar z,\qquad T_{5+j}z=\ii\bar z\gamma_j\qquad(0\le j<5).
+\]
+They are symmetric orthogonal involutions, mutually anticommuting, and all anticommute with multiplication by \(\ii\). These identities follow from the Clifford relations, commutation of left and right multiplications, and conjugation of \(\ii\). With any fixed ordering of the ten labels put
+\begin{equation}\label{eq:K}
+ K_{rs}=\langle z,\ii T_rT_s z\rangle\quad(r<s),\qquad
+ K_{sr}=-K_{rs},\qquad K_{rr}=0 .
+\end{equation}
+Inner products on this spin space are real. The two lifts \(\pm s\) give identical entries. For \(\det O=-1\) first negate the \(\star\)-row.
+
+\begin{theorem}\label{th:equality}
+The upper triangle of \(K\) consists of the 45 signed second minors selected in \(Z\). On \(O(6)\),
+\[
+             Z(O)=1\quad\Longleftrightarrow\quad\rank K=2 .
+\]
+At equality \(K\) is the alternating form of an oriented plane of unit area. In the spin model the equality set is the inverse image of a smooth \(24\)-dimensional submanifold of \(S^{31}\).
+\end{theorem}
+\begin{proof}
+Write \(\star E=\{\star\}\cup E\). Use the ten big positions
+\((\star E_m,\star F_m)\), \((\star F_m,(\star E_m)^c)\). Their row and column complements account for all forty positions. Up to signs their operators from \eqref{eq:cliff}, conjugated by \(H\), are \(T_j\). Here are the signs relevant for this identification. The uncomplemented first operator acts antilinearly in \(J\) because its left blade is odd. Its restriction to \(C\) is, up to a fixed sign, \(x\mapsto e_{E_m}x e_{F_m}^{-1}\). Relative to \(\gamma_m x\) it has sign a fixed constant times \((-1)^{|K'\cap F_m|}\) on \(x=e_{K'}\), by commuting the right blade past \(x\). Both maps shift \(K'\) by \(\widehat m=\mathbb F_5\setminus\{m\}\). In \(N(K'\triangle\widehat m)-N(K')-N(\widehat m)\) the mixed term counts the distance-two neighbors in \(\widehat m\) of each vertex of \(K'\). Its parity is \(|K'\cap F_m|\). Thus \(H\) cancels the variable sign. For the reversed pair, commuting the left \(F_m\)-blade past \(x\) gives the same character relative to \(x\gamma_m\). Complementing its column blade contributes \(J\) up to sign. Independent choices of constant blade signs are harmless.
+
+Set \(A_0=\sum_j\langle z,T_jz\rangle^2\), \(A_1=\sum_j\langle z,\ii T_jz\rangle^2\). Column complementation and Jacobi give \(D=2(A_0+A_1)\). Each sum is at most one. Writing \(T(u)=\sum_j u_jT_j\), equality \(A_0=1\) means exactly
+\begin{equation}\label{eq:sphere}
+ T(u)z=z,\qquad \|u\|=1,\qquad u_j=\langle z,T_jz\rangle .
+\end{equation}
+It forces \(A_1=1\). Rotate the operator frame so \(T_1z=z\), renumbering here from one. Its positive eigenspace has dimension 16, as another generator interchanges its eigenspaces. On it the remaining nine \(\ii T_j\) are anticommuting symmetric involutions. Split a unit vector into \(x+y\) in the two eigenspaces of the first of these nine. Each eigenspace has dimension eight, and the remaining eight operators send \(x\ne0\) to an orthogonal basis of the opposite space of lengths \(\|x\|\). Thus the sum of the nine squared expectations is
+\((\|x\|^2-\|y\|^2)^2+4\|x\|^2\|y\|^2=1\), also when \(x=0\).
+This proves \(Z=1\) exactly at \eqref{eq:sphere}. The projections \((1+T(u))/2\) form a smooth rank-16 bundle on \(S^9\). Its unit sphere bundle maps into \(S^{31}\) by forgetting \(u\), with smooth inverse on its image supplied by the expectations in \eqref{eq:sphere}. In particular the map is an embedding (the inverse formula also gives injectivity of its differential). Its image \(\mathcal N\) has dimension \(9+15=24\).
+
+To identify \eqref{eq:K}, multiply the two triple operators before conjugation by \(H\). Their row and column blades have index sets the two symmetric differences. Their lengths are two and four in some order, since the intersection sizes sum to three (also directly from anticommutation and from the triples representing different splits). Multiplication by \(J\) complements the length-four blade, on either side because the output is even. Formula \eqref{eq:cliff} gives a signed second minor on the switch edges \(e,\ell\) between the two bipartitions. The switch rule in Theorem~\ref{th:tao} puts \(\ell\in M_e\). Conversely, for such an incidence placing the other two edges of \(M_e\) in opposite halves leaves exactly two ways to distribute the ends of \(\ell\). These are exactly the splits with \(\ell\) the sole crossing edge. Switching \(\ell\) interchanges these two splits. Their row preimages are unique, so all \(\binom{10}2=45\) pairs of labels give distinct incidences. In particular the signs can be read off without finding a lift of \(O\). With blades in the order \(\star,0,1,2,3,4\) of the peripheral labeling, let \(e,\ell\) be the two switch edges. On the even algebra \(H^{-1}\ii T_rT_sH\) and \(x\mapsto e_e x e_\ell^{-1}\) differ only by a sign, by the preceding blade calculation. Evaluating both at \(1\) gives the sign
+\[
+ \varepsilon_{rs}=\langle H^{-1}(\ii T_rT_sH(1)),\,e_e e_\ell^{-1}\rangle .
+\]
+Thus \(K_{rs}=\varepsilon_{rs}\det O[e,\ell]\) in these orientations, after the indicated row correction if needed.
+
+We have \(Z=\sum_{r<s}K_{rs}^2\), invariant under rotating the operator frame. If \(T_1 z=z\), then \(\ii T_rT_s\) anticommutes with \(T_1\) for \(r,s>1\), and these entries vanish. The remaining row has squared norm one, giving rank two. Conversely, on orthonormal \(a,b\) one has \(|a^{\mathsf T}Kb|=|\langle z,\ii T(a)T(b)z\rangle|\le1\). Hence \(\|K\|_{\mathrm{op}}\le1\), since the two vectors defining the norm of an alternating form can be taken orthonormal. For rank two there is just one alternating block, giving \(Z=\|K\|_{\mathrm{op}}^2\le1\). Theorem~\ref{th:tao} gives the reverse inequality. This also identifies the area and expresses equality by vanishing of all four-index Pfaffians, since \(Z\ge1\) excludes rank zero.
+\end{proof}
+
+\begin{theorem}[Regular and singular equality points]\label{th:stratum}
+The real equality set \(Z=1\) has a smooth transverse stratum of dimension eight. It contains a relatively open family of matrices with all 36 entries nonzero. At a signed transposition the equality set is not a smooth submanifold.
+\end{theorem}
+\begin{proof}
+Use the spin group of even products of real unit vectors. Conjugation maps it onto \(SO(6)\). The blade commutation signs force an even element commuting with every \(e_j\) to be scalar, so the kernel is \(\{\pm1\}\). Plane rotations lift to exponentials of half-angle bivectors, giving local coordinates from the fifteen coordinate planes and a local diffeomorphism. It suffices to study \(H(\Spin(6))\cap\mathcal N\).
+
+Put \(v=(1,1,1,1,1)/\sqrt5\), \(\Gamma=\gamma_v\), and
+\[
+ s_0=(1-\ii\Gamma)/\sqrt2,\qquad z_0=H(s_0)=(1+\ii\Gamma)/\sqrt2 .
+\]
+Since \(\ii\Gamma=e_\star v\), \(s_0\) rotates the \(\star,v\) plane by a right angle. Its peripheral block is \(I_5-vv^{\mathsf T}\), and its two off-block vectors are \(\pm v\). Only \(O_{\star\star}\) vanishes. Equation \eqref{eq:sphere} holds with \(T(u)z=\ii\bar z\Gamma\).
+
+We compute the seven normal derivatives at this point. Set \(W=v^\perp\) in peripheral space, \(\mathcal A=v\wedge W\), \(\mathcal B=\bigwedge^2 W\). The last two spaces split the bivectors orthogonally. On the sphere a tangent \(\dot x+\ii\dot y\) is tangent to \(\mathcal N\) exactly when
+\begin{equation}\label{eq:tangent}
+ \dot y-\dot x\Gamma\in\R1\oplus\mathcal A\oplus\gamma_W .
+\end{equation}
+Indeed \(T(a,b)z=\gamma_a\bar z+\ii\bar z\gamma_b\), with \(\|a\|^2+\|b\|^2=1\). Differentiating \eqref{eq:sphere} at \((0,v)\) gives \((1-T(0,v))\dot z=\dot Tz_0\). On the right the imaginary part is \((-\gamma_{\dot a}\Gamma+\gamma_{\dot b})/\sqrt2\), \(\dot b\perp v\). Products \(\gamma_{\dot a}\Gamma\) span the scalar and \(v\wedge W\) directions. Both sides are in the negative eigenspace of \(T(0,v)\), where the imaginary part determines the real part. This proves \eqref{eq:tangent} by the sphere-bundle parametrization. The missing components are \(\R\Gamma\) and \(\mathcal B\).
+
+Near \(s_0\) write \(s=g(c-\ii d\gamma_w)\), where \(g\in\Spin(5)\) is peripheral, \(c^2+d^2=1\), \(c,d>0\), and \(w\) is a peripheral unit vector. The \(\star\)-row of the rotation determines \(c^2-d^2\) and \(w\) locally, and the remaining rotation fixes \(\star\). Choosing the lift then gives local parameters. Then \(x=cH(g)\), \(y=-dH(g\gamma_w)\). Write \(X=\dot g\) at \(g=1\), a bivector. Define \(S X\) as the bivector part of \(X\Gamma\). In an oriented basis beginning with \(v\), \(\Gamma\) is the volume of the four-space \(W\) up to sign. Thus \(S\) is zero on \(\mathcal A\) and is, up to sign, the Hodge star on \(\mathcal B\), in particular a self-adjoint isometry there. Set
+\[
+ A=\Pi_{\mathcal B}h|_{\mathcal B},\qquad G=\Pi_{\mathcal B}h|_{\mathcal A}.
+\]
+Differentiation in \eqref{eq:tangent} gives \(\dot d-\dot c\) in the \(\Gamma\) component. The \(\mathcal B\) component is \(-1/\sqrt2\) times
+\begin{equation}\label{eq:normal}
+             (AS+SA)X_{\mathcal B}+SGX_{\mathcal A}.
+\end{equation}
+Indeed \(y\) contributes \(h(SX)\) before projection, and \(x\Gamma\) contributes \(S h(X)\). The four-vector terms from \(X\Gamma\) and \(\dot w\) lie in \(\gamma_W\).
+
+All these maps commute with cyclic translation. To check injectivity of \(G\), suppose \(h(v\wedge u)=v\wedge u'\), with \(u,u'\in W\). The entries of \(u'-u\) agree across every distance-one edge and those of \(u'+u\) across every distance-two edge. Both cycles are connected and both vectors have zero sum, so \(u=u'=0\). There are no translation invariants in \(\mathcal A\). The invariant plane in \(\mathcal B\) has orthonormal basis
+\[
+ N_1=5^{-1/2}\sum_j e_j\wedge e_{j+1},\qquad
+ N_2=5^{-1/2}\sum_j e_j\wedge e_{j+2}.
+\]
+Indeed these are the two oriented edge orbits, and contraction with \(v\) is zero. By injectivity and dimension, both \(G\) and \(SG\) map \(\mathcal A\) onto the perpendicular four-space in \(\mathcal B\). On the invariant plane \(A=\diag(1,-1)\), so \(AS+SA\) is diagonal with entries \(2\langle N_1,SN_1\rangle,-2\langle N_2,SN_2\rangle\). To evaluate each inner product, note that in \(N_j\wedge N_j\) the four indices complementary to a fixed vertex are covered by exactly one pair of disjoint cycle edges, with coefficient of modulus \(2/5\). The five-dimensional Hodge dual is \(\pm(2/5)\sum_i e_i\) by invariance under the oriented five-cycle. Pairing with \(v\) shows that both inner products have modulus \(2/\sqrt5\). Hence \eqref{eq:normal} has rank six. The independent angle derivative gives the seventh normal direction. Transversality gives local dimension \(15-7=8\).
+
+To see that the zero entry opens, put \(\ell(x)_j=\langle x,\gamma_jx\rangle\) for \(x\in C\). These are the coefficients of \(xx^\dagger\) on the four-blades \(\gamma_j\), by the scalar-part inner product. At any equality point the first five expectations give \(a=\ell(x)-\ell(y)\). The real and imaginary parts of \eqref{eq:sphere} are \(x=\gamma_a x+y\gamma_b\) and \(y=-\gamma_a y+x\gamma_b\). Taking inner products with \(x,y\) respectively and subtracting cancels the right-multiplication terms. In the spin coordinates this yields
+\begin{equation}\label{eq:openentry}
+ O_{\star\star}=c^2-d^2=\|x\|^2-\|y\|^2
+                  =\|\ell(x)\|^2-\|\ell(y)\|^2 .
+\end{equation}
+At \(z_0\), both \(\ell\)'s vanish. Choose \(0\ne X_{\mathcal B}\perp N_1,N_2\) and choose \(X_{\mathcal A}\) to annul \eqref{eq:normal}. This is possible since \(AS+SA\) preserves the perpendicular space and \(SG\) maps onto it. Take zero angle and \(w\) derivatives. Then \(d\ell(x)=0\) because \(x_0\) is scalar and \(\dot x=h(X)/\sqrt2\) is skew under reversal. The bivector part of \(\dot y\) is \(-h(SX_{\mathcal B})/\sqrt2\), with nonzero \(\mathcal A\) component because \(G^*SX_{\mathcal B}\ne0\). At \(y_0=\Gamma/\sqrt2\) the derivative of \(yy^\dagger\) coming from a bivector \(Y\) is \([Y,\Gamma]/\sqrt2\). This vanishes on \(\mathcal B\) and sends \(v\wedge W\) injectively to \(\gamma_W\), as multiplication by the volume of \(W\) shows on a basis. The four-vector part contributes only a scalar, by the anticommutator identity for the \(\gamma\)'s. Hence \(d\ell(y)\ne0\). Integrating the tangent in the smooth equality set, \eqref{eq:openentry} gives
+\(O_{\star\star}(t)=-\|d\ell(y)\|^2t^2+o(t^2)\). All other entries stay nonzero, proving the full-support assertion.
+
+For the singularity, \(s(w)=(1-\ii\gamma_w)/\sqrt2\) gives equality for every unit \(w\), by the same substitution. Take \(w\) the coordinate of original vertex \(1\), a signed transposition of \(0,1\). By Table~\ref{tab:match}, composing \((01)\) with one row transposition gives \(Z=5\) for \(01,24,25,34,35\) and \(Z=1\) for the other ten (count \(e\) with \(\pi(e)\in M_e\)). The rotation interpolation in Theorem~\ref{th:tao} supplies ten linearly independent equality tangents. On the other hand the normalized straight segment from this \(w\) to \(v\) gives equality points, with transverse ones arbitrarily near the coordinate endpoint. For details, put \(u_j(z)=\langle z,T_jz\rangle\) and \(\mathcal R(z)=z-T(u(z))z\). Along \(\mathcal N\), \(\ker d\mathcal R=T\mathcal N\) on the sphere. Indeed differentiation gives the incidence tangent equation with variation \(du\), and \(\langle du,u\rangle=2\langle\dot z,T(u)z\rangle=0\). The converse follows since \(\mathcal R\) vanishes on \(\mathcal N\). In a translated spin tangent frame an order-seven minor of the derivative of \(\mathcal R\circ H\) is nonzero at \(s(v)\). Along the segment it is real analytic, so cannot vanish on an interval at the coordinate endpoint. A smooth equality neighborhood of that endpoint would have dimension at least ten, yet have local dimension eight at those nearby points. This proves the assertion.
+\end{proof}
+
+\subsection{Distance from a determinant support direction}
+A linear identity among minors may change the coefficient array in \eqref{eq:exp}. Restricting to permutation matrices removes this ambiguity. There a single irreducible component already distinguishes each witness from every determinant direction.
+
+\begin{theorem}\label{th:rank}
+Give \(S_n\) uniform probability and put \(h(\pi)=\Re(c\,z_\pi(a,b))\), \(c\in\C\). For any real constant \(t\),
+\[
+ \|Z-h-t\|_{L^2(S_6)}\ge \frac{2}{\sqrt3},\qquad
+ \|L-h-t\|_{L^2(S_5)}\ge \frac{1}{3\sqrt5},
+\]
+where \(Z,L\) are evaluated at \(P_\pi\) in their respective orders.
+\end{theorem}
+\begin{proof}
+Let \(V_k\) be the real permutation space on \(k\)-sets, with \(\rho_k(\pi)e_I=e_{\pi I}\). In \(V_2\) let \(W\) consist of the edge functions with zero sum at every vertex. Its orthogonal complement consists of \(x_{\{i,j\}}=u_i+u_j\), with the vertex map injective for \(n\ge3\). Thus \(d=\dim W=n(n-3)/2\). Write \(\rho=\rho_2|_W\).
+
+Over \(\C\), equivariant matrices between subset spaces are constant on pair orbits, which are indexed by intersection size. The two-dimensional commutant on \(V_1\) gives one trivial and one irreducible mean-zero summand. On \(V_2\) the commutant has dimension three. Complete reducibility (average any inner product) and the formula \(\sum m_\lambda^2\) for the commutant dimension leave precisely one further irreducible, \(W_\C\). For \(1\le k\le n-1\) there are two orbits for \(V_1,V_k\), so each vertex summand occurs once in \(V_k\). For \(2\le k\le n-2\) there are three for \(V_2,V_k\), so \(W_\C\) occurs once there. It is absent at the remaining levels by complementation.
+
+For a real function \(g\) set \(\mathcal F_\rho(g)=d\E_\pi[g(\pi)\rho(\pi)]\). Averaging \(\rho(\pi)E_{jl}\rho(\pi)^{\mathsf T}\) gives a scalar operator by irreducibility, its scalar determined by the trace. This gives \(\E[\rho_{ij}\rho_{kl}]=\delta_{ik}\delta_{jl}/d\). The analogous average between inequivalent representations is zero. Hence \(\mathcal F_\rho\) sends \(u^{\mathsf T}\rho v\) to \(uv^{\mathsf T}\), annihilates constants, and
+\[
+ \|g\|_2\ge\|\mathcal F_\rho(g)\|_{\mathrm F}/\sqrt d.
+\]
+Each order in \eqref{eq:exp} at permutations is a single complex matrix coefficient of \(V_k\), whose real part is a sum of at most two real coefficients. Since \(W\) occurs once at \(n-3\) levels, \(\rank\mathcal F_\rho(h)\le2(n-3)\). For \(h_C(\pi)=\sum_e C_{e,\pi(e)}\), the same orthogonality gives \(\mathcal F_\rho(h_C)=\Pi_W C^{\mathsf T}|_W\), since \(h_C=\sum_{e,\ell}C_{e\ell}\,e_\ell^{\mathsf T}\rho_2(\pi)e_e\) in the edge basis.
+
+For \(Z\), \(C_{e\ell}=\one_{\{\ell\in M_e\}}\). The two matching properties show that the constants and \(W\) reduce \(C\), and \(C,C^{\mathsf T}\) kill mean-zero vertex functions. Distinct matchings share at most one edge, and those of incident row edges share none. Each of the three edges in \(M_e\) occurs in two other matchings. Hence the six row edges disjoint from \(e\) each give one common edge. Thus \(CC^{\mathsf T}=3I+K_0\) with \((K_0x)_e=\sum_{f\cap e=\varnothing}x_f\). On \(W\) the total edge sum vanishes and the sum over the edges meeting \(e\) is \(-x_e\) by inclusion-exclusion. Thus \(K_0|_W=I\). The nine singular values of the compressed matrix are all two (the remaining blocks of \(C\) have singular values three on constants and zero on mean-zero vertex functions). The kernel of \(\mathcal F_\rho(h+t)\) has dimension at least three, giving error Frobenius norm at least \(2\sqrt3\). Divide by \(\sqrt9\).
+
+For \(L\), \(C(u_m,v_m)=(v_m,0)\) in the \(E,F\) coordinates. In frequency zero the \(W\)-line has direction \((1,-1)\), giving compressed scalar \(-1/2\). In frequency \(k\ne0\), write \(A=2\cos(2\pi k/5), B=2\cos(4\pi k/5)\). The \(W\)-line has direction \((B,-A)\), giving scalar \(-AB/(A^2+B^2)=1/3\), using \(A+B=AB=-1\). Transpose has the same scalars. With rank at most four for the determinant block, the error on some unit kernel vector has norm at least \(1/3\). Divide by \(\sqrt5\).
+\end{proof}
+
+The same bounds apply in the uniform norm and to \(D=5-Z\) with the corresponding change of sign and constant. The estimates persist under padding because on permutations fixing the extra axes the determinant acquires only a common complex scalar. These are two-sided approximation bounds. A violation of \eqref{eq:mdo} would require a one-sided support inequality beyond all corners.
+
+\section{Nested Pl\"ucker couplings and determinant containment}\label{sec:nested}
+
+\subsection{Interpolation along a singleton eigenspace}
+Use the eigenbasis of \(B=D_b\). For a subspace \(P\) write \(\Pi_P\) for its orthogonal projection and \(p\) for a unit exterior product of an orthonormal basis of \(P\). Its \emph{Pl\"ucker law} is
+\(\mu_P(I)=|\langle e_I,p\rangle|^2\), \(|I|=\dim P\). This probability law is independent of the orthonormal basis. Throughout, a complex inner product is conjugate-linear in its first variable.
+
+\begin{lemma}[Adjacent-rank coupling]\label{lem:hall}
+If \(P\subset H\) have dimensions \(r,r+1\), there is a probability law \(w_{IK}\) on \(I\subset K\), \(|I|=r,|K|=r+1\), with marginals \(\mu_P,\mu_H\).
+\end{lemma}
+\begin{proof}
+Take \(H=P\oplus\C v\), \(\|v\|=1\), and \(q=v\wedge p\). Contraction \(\iota_v=(v\wedge\cdot)^*\) has norm one and \(\iota_vq=p\), as seen in a basis starting with \(v\). For a family \(\mathcal F\) of \(r\)-sets, only upper sets in its upper shadow \(\partial^+\mathcal F\) can contribute to \(\Pi_{\mathcal F}\iota_v q\), where the projections here are coordinate projections on exterior powers. Thus
+\[
+ \mu_P(\mathcal F)=\|\Pi_{\mathcal F}\iota_v\Pi_{\partial^+\mathcal F}q\|^2
+       \le\mu_H(\partial^+\mathcal F).
+\]
+These are the weighted Hall inequalities. In the inclusion network give the source and sink edges their marginal capacities and each inclusion edge capacity two. A cut avoiding inclusion edges costs at least \(1-\mu_P(\mathcal F)+\mu_H(\partial^+\mathcal F)\ge1\), and any other cut costs at least two. A unit flow gives both marginals.
+\end{proof}
+
+This is the finite adjacent-rank case of stochastic domination for projection determinantal measures \cite[Theorem~6.2 and Lemma~10.4]{Lyons}. The particular role of nesting in the determinant is the following. At the two choices of the singleton eigenvalue that coalesce eigenvalues, the resulting determinants have Pl\"ucker weights on different levels. A coupled pair \(I\subset K\) identifies exactly one coordinate at which to interpolate between the corresponding corners.
+
+\begin{theorem}[Singleton eigenspace]\label{th:singleton}
+Let one normal matrix have eigenvalues \(\alpha,\beta,\gamma\) of positive multiplicities \(r,s,1\). For every normal partner, \eqref{eq:mdo} holds. For fixed eigenspaces and a fixed eigenbasis of the partner, the same weights work for all \(\alpha,\beta,\gamma,b_1,\ldots,b_n\), where \(n=r+s+1\). One can use at most \(\binom nr+\binom n{r+1}-1\) assignments. If exactly one assignment maximizes a real support direction, any flag attaining this maximum is the coordinate flag of that assignment.
+\end{theorem}
+\begin{proof}
+For any plane \(S\) set \(G_I=\prod_{i\in I}(\alpha+b_i)\prod_{i\notin I}(\beta+b_i)\). A frame \(W\) with orthonormal columns spanning \(S\) gives
+\begin{equation}\label{eq:two}
+ \det(D_b+\beta I+(\alpha-\beta)\Pi_S)=\sum_{|I|=\dim S}\mu_S(I)G_I .
+\end{equation}
+Indeed factor \(D_b+\beta I\), apply \(\det(I+XY)=\det(I+YX)\), and expand the resulting determinant of \(W^*\diag((\alpha+b_i)/(\beta+b_i))W\) by Cauchy--Binet. Clearing denominators gives all parameters.
+
+Let \(P\) be the \(\alpha\)-plane and \(v\) a unit vector in the singleton space. Couple \(P\subset H=P\oplus\C v\) by Lemma~\ref{lem:hall}. For \(K\setminus I=\{j\}\) put
+\[
+ C_{IK}(t)=(t+b_j)\prod_{i\in I}(\alpha+b_i)\prod_{i\notin K}(\beta+b_i).
+\]
+Then
+\begin{equation}\label{eq:sing}
+ \det\bigl(D_b+\beta I+(\alpha-\beta)\Pi_P+(t-\beta)vv^*\bigr)
+       =\sum_{I\subset K}w_{IK}C_{IK}(t).
+\end{equation}
+Both sides are affine in \(t\), the left side by the rank-one update. At \(t=\beta\) use the lower marginal in \eqref{eq:two}, and at \(t=\alpha\) the upper marginal. Distinct endpoints prove the identity for all complex \(t\), and polynomial continuation includes coalescing endpoints. Take \(t=\gamma\). Each assignment can be represented by one permutation of the repeated eigenvalues.
+
+Choose an extreme point of the nonempty compact flow polytope. Its positive edges contain no cycle, since adding and subtracting a small common amount on alternating cycle edges preserves both marginals. The forest has at most the indicated number of edges. Finally, at a global maximizing value every positive summand in \eqref{eq:sing} must maximize the support. Uniqueness makes both marginal measures point masses. A unit decomposable wedge supported on one coordinate is the wedge of the corresponding coordinate plane. This identifies both planes, hence the flag.
+\end{proof}
+
+\begin{corollary}\label{cor:order5}
+In order five \eqref{eq:mdo} holds when either spectrum has at most three distinct values. The type \((2,2,1)\) requires at most 19 assignments.
+\end{corollary}
+\begin{proof}
+The three-part partitions are \(3+1+1\) and \(2+2+1\). Use Theorem~\ref{th:singleton} for these, \eqref{eq:two} for two values, and scalar translation for one. Interchanging \(A,B\) inverts the permutation labels. For \(r=2\), the bound is \(10+10-1\).
+\end{proof}
+
+\begin{proposition}\label{prop:interior}
+Fix distinct \(\alpha,\beta,\gamma\) of multiplicities \(r,s,1\). For generic \(b\), every relative unitary of full entry support gives a determinant in the planar interior of \(\Delta(a,b)\). Each such point has an open neighborhood in the full spectral and unitary data on which strict containment persists. In particular this applies at \(V_5\) for type \((2,2,1)\), including nearby pairs with both spectra simple.
+\end{proposition}
+\begin{proof}
+Interchange \(\alpha,\beta\) so \(2r<n\). Every coordinate occurs in a positive \(P\)-basis \(I\), since its nonzero frame row extends to \(r\) independent rows. Two \(r\)-sets cannot cover \([n]\). Thus at least three different assignments have positive weight in \eqref{eq:sing}.
+
+Three distinct assignment products are generically noncollinear as complex numbers. To see this, regard \(\prod_i(b_i+d_i)\) as a pure tensor of affine polynomials in the separate \(b_i\). Distinct assignments of the same multiset differ in at least two positions. Flattening the two tensors across one differing position versus the rest gives linearly independent factors on both sides. Any linear combination using both tensors with nonzero coefficients has matrix rank two. A third distinct pure tensor therefore cannot lie on their affine line. If their values were collinear throughout the parameter space, the quotient of two differences would be real-valued holomorphic away from its denominator and hence constant on an open polydisk. This would give the excluded polynomial relation. The exceptions are a finite union of proper real algebraic sets. At a boundary point all positive corners in a representation lie on one supporting line, contrary to the three positive corners. The minimum support gap over the compact unit circle is positive. Finitely many corner polynomials and the determinant vary continuously, so this gap remains positive in a neighborhood, even on splitting the repeated eigenvalues. The same continuity gives uniformity for fixed starting spectra on \(\{|U_{ij}|\ge\delta\}\), \(\delta>0\).
+\end{proof}
+
+\subsection{What a Schur complement loses}
+Fix the \(\gamma\)-space \(W_3\), put \(K=W_3^\perp\), and allow the \(\alpha\)-plane to vary in \(K\), with frame \(W\). In blocks on \(K\oplus W_3\), put \(G=\gamma I+B_{33}\) and \(C=B_{KK}-B_{K3}G^{-1}B_{3K}\). If \(G\) is invertible, the determinant is \(\det G\,\det(\beta I+C+(\alpha-\beta)WW^*)\). If also \(M=\beta I+C\) is invertible, the determinant lemma gives
+\[
+ \det G\,\det M\,\big\langle p,
+  \big(\bigwedge\nolimits^r[I+(\alpha-\beta)M^{-1}]\big)p\big\rangle ,
+ \qquad p=\bigwedge\nolimits^r W .
+\]
+Here \(p\) is the exterior product of the frame columns. The formula follows by taking the determinant of the compression to these columns. The original determinant extends across all singular parameters. For \(r=1\) the range after division by \(\det G\det M\) is the ordinary numerical range of \(g(C)\), where \(g(z)=(\alpha+z)/(\beta+z)\). For instance, if \(C\) has numerical radius at most one and \(|\beta|>1\), Drury's disk-algebra bound gives \(w(g(C))\le(5/4)\max_{|z|\le1}|g(z)|\), where \(w\) denotes numerical radius \cite{DruryCalc}. At higher rank the exterior-power expression involves mixed Pl\"ucker terms. The next example detects their effect using just the linear term in \(\alpha-\beta\).
+
+\begin{example}[Failure of the reduced corner hull]\label{ex:reduced}
+Let \(Be_j=e_{j+1}\) cyclically on five coordinates, \(W_3=\C e_5\), and \(\gamma=2\). Then \(C e_j=e_{j+1}\) for \(1\le j<4\) and \(C e_4=-e_1/2\). The unequal squared weight \(1/4\) occurs at opposite ends in \(C^*C\) and \(CC^*\). For \(\beta=0,\ \alpha=\delta=1/100\), some two-plane gives a determinant outside the reduced hull formed with the four eigenvalues of \(C\).
+\end{example}
+\begin{proof}
+Set \(T=C^{-1}\). Its eigenvalues satisfy \(\lambda^4=-2\). The real part of a sum of two distinct eigenvalues is at most \(2^{3/4}\), attained by the two with positive real part. In the odd/even coordinate split \((T+T^*)/2\) has zero diagonal blocks and upper off-diagonal block
+\[
+ D=\tfrac12\begin{pmatrix}1&-2\\1&1\end{pmatrix}.
+\]
+Its positive eigenvalues sum to the sum of the singular values of \(D\), namely \(\sqrt{\tr(DD^*)+2|\det D|}=\sqrt{13}/2\). Project onto their spectral space by \(P\). Dividing \(\det(C+\delta P)\) by \(\det C\) gives a quadratic with constant one, linear coefficient of real part \(\Re\tr(PT)=\sqrt{13}/2\), and quadratic coefficient of modulus at most \(\|T\|^2=4\), by compression of \(T\) to \(P\). Every normalized reduced corner is \((1+\delta\lambda_i)(1+\delta\lambda_j)\), whose quadratic coefficient has modulus \(\sqrt2\). Since \(\sqrt{13}/2>9/5\), \(2^{3/4}<17/10\), and \(\delta(4+\sqrt2)<1/10\), comparison of real parts proves the claim. The five-dimensional corners retain \eqref{eq:sing}.
+\end{proof}
+
+\subsection{Finite Hermitian elimination and generalized circles}
+
+In Shitov's reduction the pivot is a real eigenvalue of the normal partner. Moving that pivot to zero produces a compression of a Hermitian inverse, so its eigenvalues interlace. Interlacing supplies the convex weights that the nonnormal compression in Example~\ref{ex:reduced} lacked.
+
+\begin{lemma}[Shitov's interlacing interpolation {\cite[Lemma~17]{Shitov}}]\label{lem:interlace}
+If \(d_1\le e_1\le d_2\le\cdots\le e_{m-1}\le d_m\) are real and \(f_j\) are complex affine functions, then
+\[
+ \prod_{j<m} f_j(e_j)\in
+ \conv\left\{\prod_{j<m} f_j(d_{\iota(j)}):\iota:[m-1]\hookrightarrow[m]\right\}.
+\]
+\end{lemma}
+\begin{proof}
+Express \(e_{m-1}\) as a convex combination of \(d_{m-1},d_m\). Reserve the chosen endpoint on each branch. Removing it leaves an interlacing list for \(e_1,\ldots,e_{m-2}\). Induction, followed by multiplication by the reserved factor, gives the asserted convex combination. Equal endpoints may be chosen deterministically, and the empty product starts the induction.
+\end{proof}
+
+\begin{proposition}[One real pivot]\label{prop:elim}
+Let \(A=A^*\), \(B=\diag(b_1,\ldots,b_{n-1},t)\), \(t\in\R\).
+If \(A+tI\) is invertible and \(b_j\ne t\), \(j<n\), put
+\[
+ H=((A+tI)^{-1})_{[n-1],[n-1]},\qquad R=\diag(b_j-t)_{j<n}.
+\]
+Containment for \((H,R^{-1})\) implies containment for \((A,B)\).
+\end{proposition}
+\begin{proof}
+Block triangularity after factoring \(A+tI\) gives the finite identity
+\begin{equation}\label{eq:elim}
+ \det(A+B)=\det(A+tI)\det(I+HR)=\det(A+tI)\det R\,\det(H+R^{-1}).
+\end{equation}
+Order the eigenvalues \(d_i=(a_i+t)^{-1}\) of the full Hermitian inverse and take the interlacing eigenvalues \(e_j\) of \(H\) (Cauchy's interlacing theorem). After multiplication by \(\det R\), each smaller corner is \(\prod_{j<n}(1+e_j(b_{\pi(j)}-t))\). Lemma~\ref{lem:interlace} replaces this by a convex combination of injective assignments of the \(d_i\). On multiplying by \(\det(A+tI)\) all used denominators cancel. Each used numerator becomes \(a_i+b_{\pi(j)}\), while the unused \(a_i+t\) is the last factor of the original corner. Complex multiplication preserves convex combinations.
+\end{proof}
+
+\begin{corollary}\label{cor:circle}
+Suppose \(\sigma(A)\) lies on a generalized circle \(\mathcal C\) (a circle or line in the extended plane).
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If all points of \(-\sigma(B)\) outside \(\mathcal C\) lie on one further generalized circle, then \eqref{eq:mdo} holds in every order.
+\item Assuming Zheng's order-four Theorem~C.1 \cite{Zheng}, the same conclusion holds with at most four points of \(-\sigma(B)\) outside \(\mathcal C\), counted with multiplicity.
+\end{enumerate}
+For Hermitian \(A\) the exceptional points correspond precisely to the nonreal eigenvalues of \(B\).
+\end{corollary}
+\begin{proof}
+First take \(A=A^*\). Eliminating a real \(t\) sends the remaining partner eigenvalues to \(1/(b_j-t)\). This real fractional linear transformation preserves reality, nonreality and generalized circles. In (i), eliminate until only the exceptional spectrum remains. If there are no exceptions use the Hermitian theorem \cite{Fiedler}. Otherwise the final Hermitian spectrum lies on a line and the partner spectrum lies on a generalized circle. The established two-generalized-circle theorem states that for normal \(X,Y\) with each spectrum on a generalized circle, \(\det(X-Y)\) lies in the hull of the difference products \cite[Corollary~1.3]{DruryEH}, \cite{DruryU}. Lines are also obtained as limits of circles. This proves (i) by lifting the finite convex combinations in \eqref{eq:elim}. In (ii) stop at order four, where Theorem~C.1 applies to the Hermitian first matrix. Smaller orders follow from Section~\ref{sec:intro}. This is the \(m=k=4\) specialization of Shitov's Theorem~19. His unconditional three-exception theorem uses the order-three base.
+
+For these eliminations first separate the real \(b_j\)'s while keeping all exceptional values fixed, and take a generic Hermitian input. The circle condition after lifting back permits such real perturbations. Injectivity of each fractional linear map prevents collisions of distinct surviving real eigenvalues. Successive inverse failures are proper algebraic conditions after denominators are cleared. Indeed at scalar input \(A=hI\) every successive compressed input is a scalar given by a nonconstant real fractional linear transformation of \(h\), so a finite set of \(h\)'s suffices to exclude all failures. Thus the regular choices are dense. Pass to the limit in a convergent subsequence of the permutation weights in their compact simplex.
+
+For general \(\mathcal C\) choose a fractional linear map \(g(z)=(az+b)/(cz+d)\) taking \(\mathcal C\) to the extended real line, with pole off both finite spectra of \(A,-B\). Multiplication on the left and right by the denominators verifies
+\[
+ g(X)-g(Y)=(ad-bc)(cX+dI)^{-1}(X-Y)(cY+dI)^{-1}.
+\]
+The determinant and every corner for \(X-Y\) acquire the same nonzero scalar. Apply the Hermitian case to \(g(A),-g(-B)\). This also explains the minus sign in the statement for the sum.
+\end{proof}
+
+Part (i) allows arbitrarily many exceptional eigenvalues taking up to three distinct values. For a five-point exceptional spectrum a first pivot may already be unavailable. The points \(\ii,2\ii,3\ii,1+\ii,2+\ii\) are nonreal and lie on no generalized circle, since the first three determine the imaginary axis. If \(A\) has at least three distinct real eigenvalues, a fractional linear map keeping its spectrum real preserves the entire real circle and cannot supply a real pivot for these data.
+
+\section{Static thinning for three eigenspaces}\label{sec:static}
+
+Let \(P,Q,R\) be orthogonal with sum \(\C^n\). We write \(r=\dim P,\ s=\dim R,\ t=\dim Q\), so the optional color \(Q\) has multiplicity \(t\). Choose a unitary \(U\) with these spaces as its column blocks. A coloring \(c\) assigns the three labels with their prescribed counts. It is specified by \(I=c^{-1}(P)\subset K=c^{-1}(P)\cup c^{-1}(Q)\). The elements of \(I\) are fixed, those of \(D=K\setminus I\) are optional, and the others are excluded. For a Hermitian contraction \(0\le A\le I_n\), let \(\mathsf D(A)\) be the determinantal law on subsets with \(\PP(S\subseteq X)=\det(A[S,S])\). Inclusion-exclusion determines all its probabilities. To construct it, independently select the eigenvectors with probabilities equal to their eigenvalues and sample the Pl\"ucker law of their span. In fact for a frame \(W\) the inclusion probabilities of its Pl\"ucker law are \(\det((WW^*)[S,S])\). To see this, compare coefficients of \(\prod_{i\in S}y_i\) in \(\det(W^*\diag(1+y_i)W)=\det(I_n+\diag(y_i)WW^*)\), expanding the two sides by Cauchy--Binet and by principal minors, respectively. Averaging gives the assertion by Cauchy--Binet, since principal minors are separately affine in the eigenvalues.
+
+Fix an orthonormal basis \(q_1,\ldots,q_t\) of \(Q\). On level \(r+m\) define
+\begin{equation}\label{eq:levels}
+ \mu_m=\binom tm^{-1}\sum_{|B|=m}\mu_{P\oplus\operatorname{span}\{q_j:j\in B\}},
+ \qquad 0\le m\le t ,
+\end{equation}
+where \(B\subset[t]\). For \(0<x<1\), the law \(\mathsf D(\Pi_P+x\Pi_Q)\) on this level is \(\binom tm x^m(1-x)^{t-m}\mu_m\). In particular the level laws are intrinsic. To realize all the level marginals by a nested chain, order the \(q_j\) uniformly at random, add them successively to \(P\), and compose the transition kernels of Lemma~\ref{lem:hall} along the resulting flag. Averaging gives \eqref{eq:levels}. At \(t=2\) a static coloring requires more of that chain. Given its endpoints, the two possible intermediate sets must have equal probabilities. This constraint already occurs at \((2,2,2)\).
+
+\begin{theorem}[Equivalent universal-weight tests]\label{th:equiv}
+For a fixed flag and a coloring law \(w\), the following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For all complex \(b_i,\lambda_P,\lambda_Q,\lambda_R\),
+\begin{equation}\label{eq:color}
+ \det\Bigl(D_b+\sum_{C=P,Q,R}\lambda_C\Pi_C\Bigr)
+       =\E_w\prod_i(b_i+\lambda_{c(i)}).
+\end{equation}
+\item The level laws are convex combinations of interval columns, with entries
+\begin{equation}\label{eq:interval}
+ \mu_m(J)=\binom tm^{-1}\sum_{I\subseteq J\subseteq K}w_{IK},
+                       \qquad |J|=r+m .
+\end{equation}
+\item Draw the coloring, include \(I\), and independently include each optional coordinate with probability \(1/2\). The result has law \(\mathsf D(\Pi_P+\Pi_Q/2)\). Equivalently the analogous identity holds at every \(0\le x\le1\).
+\item Set \((\lambda_P,\lambda_Q,\lambda_R)=(-1,0,1)\) and \(T=\Pi_R-\Pi_P\). Then
+\begin{equation}\label{eq:sign}
+                 \E_w\prod_{i\in S}\lambda_{c(i)}=\det(T[S,S])
+                  \qquad(S\subseteq[n]).
+\end{equation}
+\end{enumerate}
+We call a law satisfying these conditions a \emph{static thinning}. A single draw of the coloring precedes all the thinning coins.
+\end{theorem}
+\begin{proof}
+At \(x=1/2\) the conditional mass at each \(J\) in an interval is \(2^{-t}\), and by \eqref{eq:levels} the target mass is \(2^{-t}\binom tm\mu_m(J)\). Thus (ii) and (iii) are equivalent, and replacing \(2^{-t}\) by \(x^m(1-x)^{t-m}\) gives all \(x\). After fair thinning the signs \((-1)^{\one_{\{i\in X\}}}\) have independent conditional means \(\lambda_{c(i)}\). For a determinantal law of kernel \(A\) their product on \(S\) has expectation
+\(\sum_{J\subseteq S}(-2)^{|J|}\det A[J,J]=\det((I_n-2A)[S,S])\). Products of signs form a basis of functions on the Boolean cube, so (iii) is equivalent to (iv). Specializing (i) and comparing coefficients of \(\prod_{i\notin S}b_i\) gives (iv).
+
+Finally write \(\lambda_P=\alpha,\lambda_R=\beta,\lambda_Q=(1-x)\beta+x\alpha\). The determinant is affine in each eigenvalue on an individual \(q_j\)-line. Interpolating in those \(t\) variables and applying \eqref{eq:two} at the corners gives
+\[
+ \sum_{m=0}^t \binom tm x^m(1-x)^{t-m}
+                    \sum_{|J|=r+m}\mu_m(J)G_J .
+\]
+The same expansion of the coloring product gives the right side with the interval columns in place of \(\mu_m\). This proves (ii) implies (i), first for \(\alpha\ne\beta\) and hence for all parameters. In particular the choice of which color is named optional can be changed using (i).
+\end{proof}
+
+\subsection{The affine hull and the dual inequalities}
+
+\begin{theorem}\label{th:aff}
+The polytope spanned by the interval columns in \eqref{eq:interval} and the image of all unitary flags under \eqref{eq:levels} have the same affine hull, of dimension
+\begin{equation}\label{eq:dimension}
+ \sum_{m=0}^t\binom n{r+m}-\sum_{j=0}^{t-1}\binom nj-1 .
+\end{equation}
+A level vector \(\mu=(\mu_m)\) of probability measures is in the polytope exactly when
+\begin{equation}\label{eq:dual}
+ \sum_{m=0}^t(-1)^{t-m}\binom tm\,\E_{\mu_m} f\ge0
+\end{equation}
+for all real functions \(f\) on the band of levels for which
+\(\Delta_D f(I):=\sum_{A\subseteq D}(-1)^{|D|-|A|}f(I\cup A)\ge0\)
+whenever \(|I|=r,\ |D|=t,\ I\cap D=\varnothing\).
+For \(t=2\) these tests are precisely supermodularity on the elementary squares of the band.
+\end{theorem}
+\begin{proof}
+Multiply the entries of a test function on level \(r+m\) by \((-1)^{t-m}\binom tm\). Pairing the result with an interval column gives \(\Delta_D f(I)\). Thus the left nullspace of the column matrix is isomorphic to the space of functions with all available \(t\)-th differences zero. For \(t\ge1\) its dimension is \(\sum_{j=0}^{t-1}\binom nj\), as we now show.
+
+Suppose every available difference of order \(k+1\) vanishes, starting with \(k=t-1\). For a fixed \(k\)-set \(B\), the function \(\Delta_B f(X)\) is constant along every one-element inclusion of admissible \(X\)'s disjoint from \(B\), of sizes \(r,\ldots,r+t-k\). Two bottom sets differing by a single exchange have a common upper neighbor. Exchanges connect the bottom level, and every higher set contains a bottom set, proving connectivity of the inclusion graph. Write the constant as \(a_B\). Subtract \(\sum_{|B|=k}a_B\one_{\{B\subseteq X\}}\) from \(f(X)\). Every \(k\)-th difference of the remainder now vanishes. Descent to \(k=0\) represents \(f\) as a multilinear polynomial of degree at most \(t-1\) in the membership indicators. Conversely all such polynomials have vanishing \(t\)-th differences. Their monomials remain independent on the band because a difference indexed by a highest-degree monomial extracts its coefficient at any bottom set disjoint from its indices, and such a set exists. This proves the stated nullity. The affine dimension is the column rank less one, as every column has bottom mass one. At \(t=0\) the columns are all point masses on level \(r\), giving the same formula.
+
+Each interval column comes from a coordinate flag. Conversely every flag admits a real signed representation by these columns. In the column basis write \(\Lambda\) for the diagonal spectral matrix. Expand \(\det(D_bU+U\Lambda)\overline{\det U}\) by permutations. The coefficient of the assignment product labeled by \(\pi\) is
+\(\overline{\det U}\operatorname{sgn}(\pi)\prod_i U_{i,\pi(i)}\). The coefficients sum to one. With all parameters real the determinant is real, and replacing the coefficients by their real parts preserves the identity, hence preserves it for all complex parameters by polynomial identity. Group by color. The proof of Theorem~\ref{th:equiv} is linear in the weights, so gives a signed interval representation. This proves affine equality. Finally, the cone generated by the interval columns is closed and its slice at bottom mass one is the desired polytope. Duality for a finitely generated cone after the same level rescaling gives exactly \eqref{eq:dual}.
+\end{proof}
+
+For example \eqref{eq:dimension} is 42 for \((r,s,t)=(2,2,2)\) and 82 for \((2,2,3)\). Thus the linear identities alone allow a substantial range of possible middle-level laws.
+
+\begin{proposition}[Disjoint coupling, chains and support]\label{prop:chain}
+Any static thinning has projection marginals \(\mu_P,\mu_Q,\mu_{P\oplus Q}\) for \(I,D,K\), respectively. For every flag, whether or not a static thinning exists, and any chain of coordinate regions, a single coloring law satisfies
+\begin{equation}\label{eq:chain}
+ \E\prod_{i\in S} z_{c(i)}
+  =\det\!\left(\Bigl(\sum_{C=P,Q,R}z_C\Pi_C\Bigr)[S,S]\right)
+\end{equation}
+for every region \(S\) of that chain and every \(z_P,z_Q,z_R\).
+Further, for \(|J|=r+m\),
+\begin{equation}\label{eq:ineqlevels}
+ \binom tm\mu_m(J)\le
+ \min\left\{\sum_{I\subseteq J}\mu_0(I),\
+             \sum_{K\supseteq J}\mu_t(K)\right\}.
+\end{equation}
+One has \(\mu_m(J)>0\) exactly when \(J\) contains a positive \(P\)-basis and is contained in a positive \((P\oplus Q)\)-basis.
+\end{proposition}
+\begin{proof}
+The endpoint laws give \(I,K\). By thinning at general \(x\),
+\[
+ \det\bigl((\Pi_P+x\Pi_Q)[S,S]\bigr)
+    =\E[\one_{\{S\subseteq K\}}x^{|S\setminus I|}].
+\]
+The coefficient of \(x^{|S|}\) gives \(\PP(S\subseteq D)=\det(\Pi_Q[S,S])\). Thus two orthogonal subspaces with a static thinning admit disjoint projection samples whose union has the projection law of their sum. A universal thinning theorem would answer the finite disjoint-coupling question of Lyons, who proved the three-marginal assertion for ground sets of at most five elements \cite[\S10, Question~10.1 and Lemma~10.4]{Lyons}.
+
+Extend the prescribed chain to prefixes \(S_k\) in some coordinate order. Apply Lemma~\ref{lem:hall} to successive spaces \(U^*\C^{S_k}\) in column-index space and compose the transition kernels (arbitrary on zero-mass states). The nested column sets \(L_k\) have laws \(\PP(L_k=L)=m_U(S_k,L)\). Give the \(k\)-th coordinate the color of the new column in \(L_k\setminus L_{k-1}\). All counts are correct at \(k=n\), and Cauchy--Binet at each prefix gives \eqref{eq:chain}.
+
+For \eqref{eq:ineqlevels}, sample column sets \(L\) with law \(m_U(J,L)\). The left side is the joint probability that all \(P\)-columns and no \(R\)-columns are drawn. Write \(U_P,U_Q\) for the corresponding column frames and \(U_H=[U_P\ U_Q]\). The two individual event probabilities are \(\det(U_P^*\Pi_{\C^J}U_P)\) and \(\det(U_H[J,:]U_H[J,:]^*)\), respectively, by projection inclusion and Cauchy--Binet. These equal the two sums on the right. The joint probability is positive exactly if the restricted \(P\)-columns have rank \(r\) and the restricted \(U_H\)-columns span \(\C^J\), since these two conditions are equivalent to completing the \(P\)-columns to a basis with \(m\) columns of \(Q\). The first rank condition selects an independent set of \(r\) rows within \(J\). The second says the independent rows on \(J\) can be extended to a full basis of \(U_H\). Both implications reverse, proving the criterion.
+\end{proof}
+
+\subsection{Conditioning on one coordinate}
+The two outcomes of a thinning coin at a coordinate declared optional must use the same residual coloring. The determinantal kernels conditioned on occupation and vacancy each have a simple spectral decomposition. Comparing these decompositions identifies the obstruction to using them recursively.
+
+Fix a coordinate vector \(e\), let \(E=e^\perp\), and put
+\(p=\|\Pi_P e\|^2,\ q=\|\Pi_Q e\|^2,\ h=\|\Pi_R e\|^2\).
+If all three are positive, let \(f_C=\Pi_C e/\|\Pi_C e\|\), \(C_0=C\cap E\), and \(V=\operatorname{span}(f_P,f_Q,f_R)\cap E\). In this two-plane define
+\[
+ u=\frac{\sqrt q f_P-\sqrt p f_Q}{\sqrt{p+q}},\qquad
+ v=\frac{f_P-\sqrt p e}{\sqrt{1-p}} .
+\]
+Write \(L_u=uu^*,\,L_v=vv^*,\,L_{v^\perp}=\Pi_V-L_v\), and set \(B_0=\Pi_{P_0}+x\Pi_{Q_0}\) on \(E\).
+
+\begin{proposition}\label{prop:condition}
+For the law \(\mathsf D(\Pi_P+x\Pi_Q)\), \(0<x<1\), the conditional kernels on \(E\), given occupation and vacancy of \(e\), are respectively
+\[
+ B_0+\frac{x(p+q)}{p+xq}L_u,\qquad
+ B_0+L_v+\frac{xh}{h+(1-x)q}L_{v^\perp}.
+\]
+The unnormalized residual laws are
+\begin{align*}
+ \PP(e\in X,\ X\setminus\{e\}\in\cdot)
+  &=p\,\mathsf D(B_0+xL_u)+xq\,\mathsf D(B_0+L_u),\\
+ \PP(e\notin X,\ X\in\cdot)
+  &=h\,\mathsf D(B_0+L_v+xL_{v^\perp})+(1-x)q\,\mathsf D(B_0+L_v).
+\end{align*}
+\end{proposition}
+\begin{proof}
+For \(A=\Pi_P+x\Pi_Q\), divide the inclusion probability of \(S\cup\{e\}\) by \(p+xq\) and take the Schur complement. This subtracts \((Ae)(Ae)^*/(p+xq)\) from \(A\) before restriction to \(E\). In the distinguished three-space, \(Ae=\sqrt p f_P+x\sqrt q f_Q\), leaving the rank-one matrix \(x(p+q)L_u/(p+xq)\). For vacancy take the complement process, whose kernel is \(I_n-A\) by inclusion-exclusion, and exchange \(P,R\) and \(x,1-x\). Its residual line is spanned by \(\sqrt q f_R-\sqrt h f_Q\), perpendicular to \(v\) in \(V\). Complementing in \(E\) gives the second kernel. All event probabilities are affine in the eigenvalue of a single line, by principal minors and inclusion-exclusion. Splitting each line eigenvalue with the displayed coefficients yields the two unnormalized laws.
+\end{proof}
+
+In general \(|\langle u,v\rangle|^2=q/((p+q)(1-p))\), and the coordinate laws of the two optional branches can differ. For example, take the real three-by-three matrix with rows \((1,-1,0)/\sqrt2\), \((1,1,-2)/\sqrt6\), and \((1,1,1)/\sqrt3\), columns \(P,Q,R\), and pivot at the last row. Then \(p=q=h=1/3\). The \(u\)-line gives squared second coordinate zero, and the \(v\)-line gives \(1/4\). The varying occupation eigenvalue is \(2x/(1+x)\). Appending a pure coordinate of each color embeds this discrepancy in type \((2,2,2)\).
+
+\begin{proposition}[A coordinate meeting at most two eigenspaces]\label{prop:twomeet}
+Suppose \(e\) meets only two spectral spaces, with weights \(p,1-p\) and eigenvalues \(\alpha,\beta\). Let \(v\in E\) be unit in their distinguished two-plane, let \(A_0\) be the spectral operator on the complementary directions extended by zero on \(v\) in \(E\), and put \(B=D_b|_E+A_0\). For \(A_{\lambda}=\lambda_P\Pi_P+\lambda_Q\Pi_Q+\lambda_R\Pi_R\),
+\begin{align}
+ \det(D_b+A_{\lambda})
+  ={}&p(b_e+\alpha)\det(B+\beta vv^*) \notag\\
+     &+(1-p)(b_e+\beta)\det(B+\alpha vv^*).                 \label{eq:twomeet}
+\end{align}
+A pure coordinate factors out. Hence every \((2,2,2)\) flag with any coordinate orthogonal to one eigenspace has a static thinning. For \((2,2,k)\) the same holds whenever the sum of the two designated two-planes contains a coordinate vector.
+\end{proposition}
+\begin{proof}
+Let \(G\) be the distinguished spectral block in the basis \(e,v\). Put \(d=\det B\), \(d'=[z]\det(B+zvv^*)\), where brackets denote coefficient extraction. Expanding along the \(e\)-row and column gives \((b_e+G_{ee})d+(b_eG_{vv}+\det G)d'\). One can also obtain this polynomial by the Schur complement at \(b_e+G_{ee}\ne0\) and continuation. Now \(G_{ee}=p\alpha+(1-p)\beta,\ G_{vv}=p\beta+(1-p)\alpha,\ \det G=\alpha\beta\). Substitution gives \eqref{eq:twomeet}. Assign \(e\) its branch color, then use a universal coloring law on the residual flag, if available, with that multiplicity reduced by one. In both cases stated, every positive branch reduces a two-plane to a singleton and Theorem~\ref{th:singleton} applies.
+\end{proof}
+
+\begin{example}[A rational gap in the three-branch induction]\label{ex:gap}
+Even allowing random complex lines conditional on each of the three colors, the recursion can fail if all common directions \(P_0,Q_0,R_0\) must be preserved. A real flag of type \((2,2,2)\) with a static thinning violates a necessary linear bound of that recursion by at least \(1/12\).
+\end{example}
+\begin{proof}
+In \(\R^6\) put \(e=e_6,\ a=(e_1+e_2+e_3)/\sqrt3\),
+\(V=\operatorname{span}(e_1,e_2,e_3)\cap a^\perp\), and
+\(g_j=e_j-a/\sqrt3,\ f_j=g_j+e_6/\sqrt3\) for \(j=1,2,3\).
+The six columns \([\,f_1\ a\mid f_2\ e_4\mid f_3\ e_5\,]\), grouped in color pairs, are orthonormal because \(\langle g_j,g_k\rangle=\delta_{jk}-1/3\). After subtracting the common-space contribution \(1/3\), sum the probabilities of color \(j\) at row \(j\) over \(1\le j\le3\). The target score is \(\sum_j|\langle e_j,f_j\rangle|^2=4/3\). Such color intensities are forced by \eqref{eq:color}, or by the constant and linear terms of each singleton inclusion probability in \(x\).
+
+In a branch at \(e_6\) the two surviving active colors \(j,k\) receive complementary lines \(L,\Pi_V-L\). The score becomes
+\(\langle g_j,Lg_j\rangle+\langle g_k,(\Pi_V-L)g_k\rangle\).
+Both vectors have squared norm \(2/3\) and normalized overlap of modulus \(1/2\). For unit \(v,w\) in a two-plane the largest eigenvalue of \(vv^*-ww^*\) is \(\sqrt{1-|\langle v,w\rangle|^2}\), by its trace and determinant. Maximizing over \(L\) therefore bounds the score by \((2+\sqrt3)/3<5/4\) in every branch. The rational bound \(5/4\) survives mixing and differs from \(4/3\) by \(1/12\). Yet \(e_4\) is pure, so Proposition~\ref{prop:twomeet} gives a static law for the same flag.
+\end{proof}
+
+\subsection{Mixing one direction from each block}
+
+\begin{theorem}\label{th:mix}
+Partition the coordinates into three nonempty blocks \(B_c\), initially of distinct colors, and choose a unit \(v_c\) in each block. Mix their span by any \(V\in U(3)\) in the basis \(v_c\), fixing the orthogonal complement. The resulting flag has a universal coloring law for arbitrary block sizes. This includes complex Householder transformations \(I+(\eta-1)vv^*\), \(|\eta|=1\), of any initial three-block flag.
+
+More generally, take \(d\) blocks with possibly repeated initial colors \(\ell_a\). A universal coloring law for a \(d\)-dimensional unitary mixing one direction per block lifts to the whole flag. In particular this applies to any such mixing on at most five directions with at most three colors.
+\end{theorem}
+\begin{proof}
+In the three-block case draw a permutation \(\pi\) of the three colors with \(\PP(\pi(c)=d)=|V_{cd}|^2\) by the Birkhoff decomposition. Independently draw \(j_c\in B_c\) with law \(|v_c(j)|^2\), independently between blocks, and recolor \(j_c\) by \(\pi(c)\). All other coordinates retain their colors.
+
+Let \(F\) have columns \(v_c\), let \(\Lambda\) be the original spectral matrix, and let \(\Lambda_3=\diag(\lambda_1,\lambda_2,\lambda_3)\). The new spectral matrix is \(\Lambda+FGF^*\) with \(G=V\Lambda_3V^*-\Lambda_3\). Dividing the new determinant by \(\det(D_b+\Lambda)\) gives
+\[
+ \det(I_3+G\diag(h_c)),\qquad h_c=\sum_{j\in B_c}\frac{|v_c(j)|^2}{b_j+\lambda_c},
+\]
+by the determinant lemma and disjoint supports. Every squared minor of \(V\) is \(\PP(\pi(S)=T)\) by complementation in three dimensions. Apply \eqref{eq:exp} in dimension three with diagonal \(h_c^{-1}-\lambda_c\) and multiply by \(\prod_c h_c\). The ratio is
+\(\E_\pi\prod_c[1+(\lambda_{\pi(c)}-\lambda_c)h_c]\). Conditional on \(\pi\), this is exactly the representative-sampling formula, by independence. Clearing denominators removes all restrictions. For a Householder transformation choose each \(v_c\) proportional to the component of \(v\) in \(B_c\) whenever nonzero. Then the transformation acts within their span and fixes its complement. Drury \cite{DruryHouse} previously proved determinant containment for Householder reflections.
+
+For \(d\) blocks use \(h_a=\sum_{j\in B_a}|v_a(j)|^2/(b_j+\lambda_{\ell_a})\). The same lemma gives the \(d\)-dimensional determinant at \(h_a^{-1}-\lambda_{\ell_a}\), multiplied by \(\prod_a h_a\). If the smaller law is \((C_1,\ldots,C_d)\), its substitution gives
+\(\E\prod_a[1+(\lambda_{C_a}-\lambda_{\ell_a})h_a]\). Recolor the independent representative of block \(a\) by \(C_a\). This preserves the total multiplicities and realizes that product. For the final assertion use Theorem~\ref{th:singleton}, \eqref{eq:two}, or the scalar identity, since three positive multiplicities in order at most five include a singleton.
+\end{proof}
+
+\subsection{A strictly feasible six-dimensional flag}
+
+The three projection marginals in Lyons's question prescribe the complete two-coordinate law of each color when its multiplicity is two. A triple using one coordinate at each of three sites can still distinguish colorings with the same marginals. We choose three mutually unbiased two-dimensional bases so that the required correction is a single signed third moment.
+
+\begin{theorem}[Pauli--Fourier flag]\label{th:pauli}
+For a nonempty open subset of \(U(6)\), the \((2,2,2)\) flag has a static thinning. The unitary below has strictly positive closed-form weights on all 90 colorings. It also admits a different coloring law that realizes the three projection marginals in Lyons's question and misses a required middle-level sign moment by \(1/(6\sqrt3)\).
+\end{theorem}
+\begin{proof}
+Use sites \(j=0,1,2\), with two slots \(\epsilon=\pm1\) at each site. Let \(s_{j,\epsilon}\) be unit eigenvectors of eigenvalue \(\epsilon\) for
+\[
+ \sigma_0=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ \sigma_1=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\quad
+ \sigma_2=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+For example take \((1,\epsilon)/\sqrt2,(1,\epsilon\ii)/\sqrt2\) at the first two sites, and the standard ordered basis at the last. In the column order \((c,a)\), \(0\le c<3,\ 1\le a\le2\), put
+\begin{equation}\label{eq:pauli}
+ U_{(j,\epsilon),(c,a)}
+   =3^{-1/2}\omega^{jc}\langle s_{j,\epsilon},e_a\rangle,\qquad
+ (\lambda_0,\lambda_1,\lambda_2)=(0,1,-1).
+\end{equation}
+This is \(F_3\otimes I_2\) followed by unitary changes of row basis at each site. Thus \(Q,R,P\) are the spaces of colors \(0,1,2\), respectively.
+
+For a coloring let \(l\) be the number of monochromatic sites. The possibilities \(l=0,1,3\) occur for \(48,36,6\) colorings. In the first case permute the three missing colors and orient each pair of slots. In the second choose the monochromatic site and color, then orient the two remaining pairs. In the third permute the colors of the sites. Write \(Z_{j,\epsilon}=\lambda_{c(j,\epsilon)}\), \(d_j=(Z_{j,+}-Z_{j,-})/2\), and \(\chi=4d_0d_1d_2\). The probability per coloring is
+\begin{equation}\label{eq:pauliweights}
+ w(c)=
+ \begin{cases}
+ \dfrac1{96}\bigl(1-\dfrac4{3\sqrt3}\chi\bigr),&l=0,\\[3pt]
+ 1/144,&l=1,\\
+ 1/24,&l=3 .
+ \end{cases}
+\end{equation}
+Call the law with the parenthesis replaced by one the baseline law. Its class masses are \(1/2,1/4,1/4\). At \(l=0\) the absolute values of \(d_j\) are \(1,1/2,1/2\), so \(\chi=\pm1\) and every weight is positive. A slot swap at any site changes the sign of \(\chi\), preserving normalization and every marginal involving at most two sites.
+
+Under the baseline law the expected number of monochromatic sites is one. By site and color symmetry, both slots of a fixed site have a specified color with probability \(1/9\). That color occurs in exactly one pair, so the probability for a fixed different-site pair is \((1-3/9)/12=1/18\). Both probabilities survive the correction. For the color projection in \eqref{eq:pauli}, diagonal entries are \(1/3\), same-site off-diagonal entries vanish, and different-site entries have modulus \(1/(3\sqrt2)\). Indeed the line projections are \((I_2+\epsilon\sigma_j)/2\), whose pairwise products at different sites have trace \(1/2\). The two-point determinants are \(1/9\) and \(1/18\), respectively. Hence already the baseline realizes each color's full projection law, and \(K\) has the union law by complementation of the remaining color.
+
+We verify \eqref{eq:sign}. Singles give zero on both sides. On a fixed pair let \(a\) be the probability of a specified equal color. The probability both labels are nonzero is \(1/3+a\) and the probability of equal nonzero labels is \(2a\). The moment is \(3a-1/3\), zero within a site and \(-1/6\) between sites. The signed kernel \(T=U\diag(\lambda_c I_2)U^*\) has same-site block zero. For different sites its entries have modulus \(1/\sqrt6\), since the Fourier multiplier has modulus \(1/\sqrt3\). This gives exactly those determinants.
+
+For three slots in two sites the baseline third moment vanishes by interchange of the two nonzero colors. Its value is preserved and the \(T\)-minor vanishes since the two rows in one site have nonzero entries in at most one of the selected columns. With one slot at each site the baseline third moment is again zero. At \(l=0\), condition on the three missing colors. Slot orientations are fair and independent. Expanding each selected value as the site mean plus \(\epsilon_j d_j\) gives
+\[
+ \E_{\mathrm{base}}\!\left[\chi\prod_{j=0}^2 Z_{j,\epsilon_j}\mid l=0\right]
+   =4\epsilon_0\epsilon_1\epsilon_2\prod_j d_j^2
+   =\epsilon_0\epsilon_1\epsilon_2/4 .
+\]
+Thus \eqref{eq:pauliweights} gives third moment \(-\epsilon_0\epsilon_1\epsilon_2/(6\sqrt3)\). In \(T\) the spatial multipliers along \(0\to1\to2\to0\) are all \((\omega^2-\omega)/3=-\ii/\sqrt3\). The cyclic product of spin inner products is
+\[
+ \tr\prod_{j=0}^2\frac{I_2+\epsilon_j\sigma_j}{2}
+      =\frac{1+\ii\epsilon_0\epsilon_1\epsilon_2}{4},
+\]
+using \(\sigma_0\sigma_1=\ii\sigma_2\) and the vanishing single and mixed pair traces. Twice the real part of the cyclic entry product is the required three-by-three determinant. The three positive slots give the stated discrepancy for the baseline law.
+
+A four-slot product is one exactly when its complementary pair has color zero, and otherwise is zero. The corresponding \(T\)-minor is the squared minor on the four nonzero eigencolumns by Cauchy--Binet, the product of their eigenvalues being one. Unitary complementation gives the complementary pair probability for color zero, already checked. Higher minors and moments vanish and the empty ones equal one. This proves the claim by Theorem~\ref{th:equiv}.
+
+A strictly positive combination of all columns lies in the relative interior of their convex hull, because a supporting hyperplane through it would contain every column. By Theorem~\ref{th:aff} the entire determinantal image lies in the same affine hull. Continuity of the level laws in \(U\) puts a neighborhood of \eqref{eq:pauli} in that relative interior. Positive weights on all colorings can also be retained there: subtract a sufficiently small multiple of the barycenter of all columns and renormalize inside the polytope, then add back the positive barycentric weights.
+\end{proof}
+
+\section{The support Hessian and local maxima}\label{sec:variation}
+
+Let \(A=D_a,\ B=UD_bU^*,\ X=A+B,\ |c|=1\), and \(f(U)=\Re(c\det X)\).
+Equation \eqref{eq:exp} makes \(f\) invariant under diagonal row and column phases. On the unitary group strictness at a permutation will therefore mean strictness transverse to its phase orbit. The real group's sign symmetries are discrete. We use the metric \(\langle K,L\rangle=\Re\tr(K^*L)\) on the Lie algebra and write a tangent vector as \(KU\).
+
+\begin{proposition}[First and second variation at every rank]\label{prop:hess}
+Put \(M=c\,\adj X,\ H=[B,M]=-[A,M],\ Y_K=[K,B]\), and
+\(\mathcal D_X(Y,Z)=[st]\det(X+sY+tZ)\).
+The differential is \(df(KU)=\Re\tr(HK)\). The gradients on \(U(n)\) and \(O(n)\), respectively, are
+\[
+ \tfrac12(H^*-H)U,\qquad
+ \tfrac12\big((\Re H)^{\mathsf T}-\Re H\big)U.
+\]
+At a real point both criticality tests reduce to \(H=H^*\). On the respective tangent spaces the Riemannian Hessian is
+\begin{align}
+ \operatorname{Hess}f(KU,LU)
+ =\Re\bigg(&c\,\mathcal D_X(Y_K,Y_L)  \notag\\
+ &+\tfrac12\tr\!\left(M\big([K,[L,B]]+[L,[K,B]]\big)\right)\bigg).
+                                                               \label{eq:hess}
+\end{align}
+If \(X\) is invertible and \(z=c\det X\), then
+\begin{equation}\label{eq:invhess}
+ c\,\mathcal D_X(Y_K,Y_L)=
+ \frac{\tr(HK)\tr(HL)-\tr(MY_KMY_L)}{z}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The adjugate commutes with \(X\). Differentiating the determinant gives \(\tr(M[K,B])=\tr(HK)\) before taking the real part. Orthogonal projection of \(H^*\) to skew-Hermitian or real skew matrices yields the gradients. For real \(U\), \(B,X,M\) are complex symmetric and \(H\) is complex skew-symmetric, so \(\Re H=0\) is equivalent to \(H=H^*\). In the \(A\)-basis the unitary entry test is
+\((a_i-a_j)M_{ij}=-(\bar a_i-\bar a_j)\overline{M_{ji}}\), with the analogous test in the \(B\)-basis.
+The metric is bi-invariant, so \(e^{tK}U\) is a geodesic. The derivatives of \(B\) on it are \(Y_K\) and \([K,[K,B]]\). Column multilinearity gives the second derivative of the determinant at every rank. Polarizing the geodesic second derivative gives \eqref{eq:hess} at every point. For invertible \(X\), use \(M=zX^{-1}\) and the mixed coefficient \(\tr S\tr T-\tr(ST)\) in \(\det(I+sS+tT)\).
+\end{proof}
+
+At corank two \(M=H=0\), while \(\mathcal D_X\) can be nonzero. For \(B=-A\) with a simple real diagonal \(A\) of order two and \(K=E_{12}-E_{21}\), the determinant of \([K,B]\) is nonzero. At corank at least three two replacement columns cannot restore full rank, and the Hessian vanishes. At real \(U\), invariance under \(U\mapsto\bar U\) makes the mixed Hessian between real skew and purely imaginary symmetric directions zero. At full rank \(H=0\) implies \([A,B]=0\) since \(M=zX^{-1}\). At corank one, if \(A\) is simple and \(H=0\), its commuting rank-one adjugate is a nonzero multiple of a coordinate projector. Commutation with \(B\) and \(XM=0\) give a common eigenline with \(a_i+b_j=0\). At a unitary critical point with \(H\ne0\), the direction \(K=\ii H\) instead gives the nonzero tangential complex derivative \(\ii\tr(H^2)\) of \(c\det X\).
+
+\begin{proposition}[Two-coordinate and one-line variations]\label{prop:orbits}
+On each left or right coordinate \(SU(2)\)-orbit the support is affine in the Bloch-sphere coordinates of a line projection. With \(P_{ij}\) denoting the row transposition and \(K=e^{\ii\phi}E_{ij}-e^{-\ii\phi}E_{ji}\), one has
+\begin{align}
+ \left.\frac{d^2}{dt^2}f(e^{tK}U)\right|_0
+       &=2\big(f(P_{ij}U)-f(U)\big),\label{eq:swap}\\
+ \Delta_{U(n)}f&=2\sum_{i<j}\big(f(P_{ij}U)-f(U)\big),\notag\\
+ \Delta_{O(n)}f&=\sum_{i<j}\big(f(P_{ij}U)-f(U)\big).\label{eq:lap}
+\end{align}
+The real-group rotation in \eqref{eq:swap} has real \(K\). There is an identical column formula. For any unit \(w\) put \(P=ww^*, R(u)=I+(u-1)P\), and write
+\(c\det(X+\xi(AP+PB))=p_0+p_1\xi+p_2\xi^2\).
+For \(|u|=1\),
+\[
+ c\,d_{R(u)U}(a,b)=p_2u+(p_1-2p_2)+(p_0-p_1+p_2)\bar u .
+\]
+The point \(u=1\) maximizes the support on this circle exactly when \(\Im(p_1-p_0)=0\) and \(\Re(p_0-p_1+2p_2)\ge0\).
+\end{proposition}
+\begin{proof}
+Move a left \(SU(2)\) rotation to the diagonal \(A\) by conjugating the entire sum. Its varying two-coordinate block is \(a_j I_2+(a_i-a_j)P\) for a line projection \(P\). The term using two entries of that block in the determinant is its determinant times the complementary minor, hence is fixed. The remaining varying terms are affine in its entries. The entries of \(P\) are affine in the coordinates of its Bloch sphere, the unit sphere parametrizing trace-one rank-one Hermitian projections in order two. The right rotation follows by exchanging the two matrices. On the stated geodesic this is a constant plus a linear combination of \(\cos(2t)\) and \(\sin(2t)\). At \(t=\pi/2\) the two rows are exchanged up to phases, giving \eqref{eq:swap}. The generators for \(\phi=0,\pi/2\) each have norm \(\sqrt2\), and the real group uses only the first. The diagonal directions give zero. Taking the metric trace gives \eqref{eq:lap}.
+
+Since \(AP+PB\) has rank at most two, its determinant polynomial has degree at most two. Multiplying \(A+R(u)BR(u)^*\) on the right by \(R(u)\) gives \(X+(u-1)(AP+PB)\), and \(\det R(u)=u\). Division and expansion give the expression. Its real part is a constant plus a first harmonic on the circle. Zero first derivative and nonpositive second derivative at one are exactly the two conditions, including a constant circle.
+\end{proof}
+
+\subsection{Order three for arbitrary real weights}
+
+\begin{theorem}\label{th:three}
+Let \(W\in M_3(\R)\) have all alternating contrasts
+\(W_{ij}+W_{k\ell}-W_{i\ell}-W_{kj}\ne0\) for \(i\ne k,\ j\ne\ell\).
+Every local maximum of \(g_W(U)=\sum_{ij}W_{ij}|U_{ij}|^2\) on \(U(3)\) is monomial, and every local maximum on \(O(3)\) is a signed permutation. A permutation gives a local maximum exactly when all three row transpositions strictly lower its score. Such maxima are strict modulo phases on \(U(3)\), and strict on \(O(3)\).
+\end{theorem}
+\begin{proof}
+Subtract the last row of \(W\) from every row, changing the score by a constant. Write the other two rows as \(\alpha,\beta\). Each of \(\alpha,\beta,\alpha-\beta\) has pairwise distinct entries. If \(v,w\) are the conjugate transposes of the first two rows of \(U\), the variable part of the score is
+\[
+      \sum_i\alpha_i|v_i|^2+w^*D_\beta w,\qquad v^*w=0,\quad\|v\|=\|w\|=1 .
+\]
+Nearby orthonormal pairs lift locally to nearby group elements by projecting and normalizing the original third vector. For fixed \(v\), a local maximum forces \(w\) into the top eigenspace of the compression of \(D_\beta\) to \(v^\perp\), by the Rayleigh quotient. A simple top eigenline has a smooth unit representative near the given \(w\) over either field.
+
+Write \(x_i=|v_i|^2\). By the complementary cofactor in a basis beginning with \(v\), the compression polynomial is
+\[
+  v^*\adj(tI-D_\beta)v=\sum_i x_i\prod_{j\ne i}(t-\beta_j)=t^2-Lt+Q .
+\]
+The affine coordinates \((L,Q)\) determine \(x\) on its simplex plane by evaluation at the distinct \(\beta_i\). In the open simplex these values alternate strictly in sign in increasing order of \(\beta_i\), giving distinct roots. The optimized objective is \(\alpha\cdot x+(L+\sqrt{L^2-4Q})/2\). Writing \(D=L^2-4Q>0\), the Hessian of the radical term is
+\[
+ D^{-3/2}\begin{pmatrix}-2Q&L\\L&-2\end{pmatrix},
+ \qquad \det=-D^{-2}<0.
+\]
+Varying \(x\) with fixed signs or phases lifts near \(v\), followed by the smooth lift of its top eigenline. Positive curvature therefore excludes an interior local maximum.
+
+On a two-entry face take \(x_i=t,\ x_j=1-t,\ 0<t<1\), with unused index \(k\). The compression in the basis of \(e_k\) and the perpendicular line inside coordinates \(i,j\) has eigenvalues \(\beta_k\) and \((1-t)\beta_i+t\beta_j\). If they differ, the derivative of the optimized score on the face is either \(\alpha_i-\alpha_j\) or \((\alpha_i-\beta_i)-(\alpha_j-\beta_j)\), both nonzero. If the eigenvalues coincide, every sufficiently nearby choice of \(w\) has the same value at that \(t\), so a local maximum would also be a local maximum at each such \(w\). Continue each choice with its two coefficients in the moving face basis fixed, writing \(p\) for its squared coefficient on the \(i,j\) line. The derivative is \(\alpha_i-\alpha_j+p(\beta_j-\beta_i)\), which cannot vanish for all nearby choices of \(p\), including when the initial \(p\) is an endpoint. Only a coordinate \(v\) remains. The complementary diagonal entries are distinct, forcing \(w\) to be coordinate as well.
+
+At a permutation \(P_\pi\), expand \(e^{tK}P_\pi\). The order-two coefficient of \(g_W\) is
+\[
+ \sum_{i<j}\bigl(g_W(P_{ij}P_\pi)-g_W(P_\pi)\bigr)|K_{ij}|^2.
+\]
+This follows from \(|(e^{tK})_{ij}|^2=t^2|K_{ij}|^2+O(t^3)\) off the diagonal and the row sums. The swap differences are nonzero by hypothesis. A positive one gives ascent. If all are negative the Hessian is negative definite normal to the diagonal phase orbit (on all real tangents over \(\R\)). This gives the asserted sufficiency and strictness.
+\end{proof}
+
+In order three \eqref{eq:exp} and complementation express the support up to a constant through the weights
+\[
+ W_{ij}=\Re\big(c(a_{\{i\}^c}b_j+a_i b_{\{j\}^c})\big).
+\]
+The contrast for rows \(i,k\), columns \(j,\ell\), equals
+\(-\Re(c(a_i-a_k)(b_j-b_\ell)(a_r+b_s))\) for the unused indices \(r,s\). Each vanishing condition is proper real algebraic, so the theorem applies generically to determinant support. Without genericity flat nonmonomial maxima exist (take only \(W_{11}=1\)). There is still no strict nonmonomial maximum, modulo phases over \(\C\). Such a maximum would admit a small compact neighborhood in the group or its phase quotient disjoint from the permutation locus, with strictly smaller boundary values. These inequalities would persist under a sufficiently small generic perturbation of \(W\), contradicting Theorem~\ref{th:three} at an interior maximum.
+
+\subsection{A saddle and a suboptimal maximum}
+
+The coordinate second derivatives determine the Laplacian but omit all mixed curvatures. The following determinant has a critical point where each coordinate swap lowers the support. Moving several rows together leaves these one-plane tests in directions of negative curvature and reveals an ascent.
+
+\begin{example}\label{ex:saddle}
+Let \(a_j=b_j=\omega^j,\ j=0,1,2,\ c=-1\). Up to a constant \(f=3g\), where \(g=-\sum_i|U_{ii}|^2\).
+At \(Q=2J_3/3-I_3\), with \(J_3\) the all-ones matrix, \(g=-1/3\) and every row or column swap gives \(g=-1\). All diagonal entries equal \(-1/3\), so the differential is \(2\Re\tr(KQ)/3=0\) for skew-Hermitian \(K\), since \(Q=Q^*\). Thus all coordinate curvatures and both Laplacians are strictly negative. The real rotation of angle \(\pi+t\) about \((1,1,1)/\sqrt3\) passes through \(Q\). By the axis-angle formula its three diagonal entries are \((1+2\cos(\pi+t))/3\), giving
+\[
+             g=-\tfrac13(1+2\cos(\pi+t))^2=-\tfrac13+\tfrac23t^2+O(t^4).
+\]
+This is a saddle on both groups.
+\end{example}
+
+\begin{proposition}[Pivot disk]\label{prop:pivot}
+Reorder any pivot \(\alpha\) of a unitary to its upper left corner. If \(|\alpha|<1\), there exist unit \(v,w\) and a partial isometry \(C_0:w^\perp\to v^\perp\), extended by zero on \(w\), such that
+\begin{equation}\label{eq:pivot}
+ U(z)=
+ \begin{pmatrix}z&\sqrt{1-|z|^2}\,w^*\\
+    \sqrt{1-|z|^2}\,v&C_0-\bar z\,vw^*
+ \end{pmatrix},\qquad |z|\le1 ,
+\end{equation}
+is unitary and passes through the given matrix at \(z=\alpha\).
+The determinant support on this disk is \(h_0+2\Re(h_1z)+h_2|z|^2\), with \(h_0,h_2\) real. On real matrices the real diameter is available. For the score \(g\) of Example~\ref{ex:saddle}, every such disk bends down at \(Q\).
+\end{proposition}
+\begin{proof}
+Normalize the off-pivot parts of the pivot column and row to obtain \(v,w\). Orthogonality determines the lower block on \(w\) as \(-\bar\alpha v\) and its adjoint on \(v\) as \(-\alpha w\). The block maps \(w^\perp\) isometrically onto \(v^\perp\). The same relations prove unitarity for \eqref{eq:pivot}, also at its boundary. A minor omitting both pivot row and pivot column is affine in \(\bar z\) by the rank-one update. A minor using both has the same squared modulus as a complementary one omitting both. For a minor using only the row, the varying rank-one terms in the remaining rows are multiples of the restricted \(w^*\)-row. They disappear by multilinearity, leaving \(\sqrt{1-|z|^2}\) times a constant. Transposition gives the column case. Equation \eqref{eq:exp} proves the support formula. At a stationary interior pivot, \(h_2>0\) gives ascent, while \(h_2=0\) gives a constant path to a \(1+(n-1)\) block.
+
+For the singleton-weight score \(g_W\), at pivot \(ij\) set \(q_i=r_j=0\) and
+\[
+ q_k=\frac{|U_{kj}|^2}{1-|U_{ij}|^2}\ (k\ne i),\qquad
+ r_l=\frac{|U_{il}|^2}{1-|U_{ij}|^2}\ (l\ne j).
+\]
+Taking \(|z|^2\) coefficients gives \(h_2=(e_i-q)^{\mathsf T}W(e_j-r)\). At \(Q\), \(W=-I_3\). A diagonal pivot has \(q=r\) with its two nonzero masses \(1/2,1/2\), so \(h_2=-3/2\). For an off-diagonal pivot the opposite pivot indices have mass \(1/5\) and the third index has mass \(4/5\) in both vectors. Hence \(h_2=2/5-16/25=-6/25\). Criticality of \(Q\) makes each disk strictly concave, with its maximum at the original pivot. This also holds on the real diameter.
+\end{proof}
+
+\begin{example}[Strict suboptimal permutation]\label{ex:suboptimal}
+Take \(a_j=\omega^j,\ b_j=2\omega^j,\ c=(1+6\ii)/\sqrt{37}\).
+The weights are \(W_{ij}=\Re(d\omega^{j-i})\) with \(d=(6-12\ii)/\sqrt{37}\). Put \(x=\Re d,\ y=\Re(d\omega),\ h=\Re(d\omega^2)\). Then \(x>0,\ x+y+h=0\), and \(y=(-3+6\sqrt3)/\sqrt{37}>x\). A transposition from the identity changes the score by \(y+h-2x=-3x<0\). The permutation Hessian in Theorem~\ref{th:three} gives a strict local maximum on \(O(3)\) and a strict maximum transverse to phases on \(U(3)\). The cycle \(j\mapsto j+1\) scores higher by \(3(y-x)\). All these strict comparisons persist under small spectral perturbations.
+\end{example}
+
+\subsection{A Grassmannian maximum principle}
+
+\begin{theorem}[Two-value local rigidity]\label{th:grass}
+Suppose one spectrum has just two values \(\alpha,\beta\). At any local maximum of determinant support on either group, the support equals the real support of a corner. More precisely, in the other eigenbasis all nonzero Pl\"ucker coordinates of the \(\alpha\)-plane have the same corner support. Each such coordinate plane can be reached in the closure of a constant-support deformation. For generic \(\alpha,\beta,b,c\), every locally maximizing plane is coordinate.
+\end{theorem}
+\begin{proof}
+Use the notation of \eqref{eq:two}, with \(r=\dim P\), \(p_I\) the Pl\"ucker coordinates, \(h_I=\Re(cG_I)\), and \(h=\sum_I |p_I|^2 h_I\) at a local maximum. Scale coordinate rows of a frame \(W\) by \(\sqrt{x_i}\), \(x_i>0\), then multiply on the right by the positive inverse square root of the frame Gram matrix. The squared Pl\"ucker probabilities become proportional to \(|p_I|^2\prod_{i\in I}x_i\), with normalization their sum. This deformation in the real or complex \(\Gr(r,n)\) lifts locally by orthonormal completion, so the polynomial
+\[
+                 P(x)=\sum_{|I|=r}(h_I-h)|p_I|^2\prod_{i\in I}x_i
+\]
+has a local maximum zero at \(x=\one\). It is multiaffine, hence harmonic for the Euclidean Laplacian. The strong maximum principle and polynomial identity force \(P\equiv0\). Independence of monomials gives \(h_I=h\) on the positive support. For such an \(I\), set \(x_i=t\) on \(I\) and one elsewhere. Its normalized mass tends to one as \(t\to\infty\), so the Pl\"ucker point tends to the coordinate plane, all along with support \(h\). Finally the distinct \(G_I\)'s are different polynomials for \(\alpha\ne\beta\). Generically their real support values are pairwise distinct. Only a coordinate plane has a single nonzero Pl\"ucker coordinate.
+\end{proof}
+
+Positive row scaling works here because a single plane can be renormalized without constraining a second plane. For a whole unitary, positive diagonal \(D_1,D_2\) with \(D_1UD_2\) unitary must satisfy \(D_1^2U=UD_2^{-2}\). Every nonzero entry equates the two corresponding diagonal values. On a connected bipartite support graph all are the same, leaving only inverse scalar scalings.
+
+\subsection{Order four and limits of reduction}
+
+Suppose \eqref{eq:mdo} holds on an open complex neighborhood of the spectra in a fixed order, and \(\pi\) uniquely maximizes \(\Re(cz_\pi)\) at the central data. The uniqueness persists on a smaller neighborhood. Any global maximizing \(U\), unitary or real orthogonal, attains that corner support since \(P_\pi\) is available. The holomorphic polynomial \(c(z_\pi-d_U)\) has nonnegative real part on the neighborhood and real part zero at its center. The harmonic minimum principle on complex lines makes it constant there, hence identically constant. Setting \(b=0\) gives zero. Comparing \(a_{\{i\}^c}b_j\) coefficients in \eqref{eq:exp} gives \(|U_{ij}|^2=\one_{\{j=\pi(i)\}}\). In particular Zheng's order-four theorem \cite{Zheng} implies that generic \emph{global} maximizers in order four are monomial on the complex group and signed permutations on the real group. Genericity here only excludes ties of distinct corner polynomials.
+
+For \emph{local} maxima the reducible case in order four can be treated without an order-four containment theorem. Here reducible means block diagonal after independent row and column permutations. In a \(1+3\) split the size-three support has scalar factor \(c(a_i+b_j)\). Theorem~\ref{th:three} applies away from the zero factors and the finitely many vanishing contrasts. In a \(2+2\) split the determinants of the blocks are affine in their squared mixing moduli \(p,q\in[0,1]\). The real support is \(u+vp+wq+hpq\). A local maximum with both moduli interior forces \(h=0\) by the Hessian with zero diagonal, and \(v=w=0\) by stationarity. All four corners then tie. With just one modulus interior a zero edge slope ties two corners. Interior changes of each modulus lift near the chosen two-by-two block by rotating its angle. This excludes reducible nonmonomial local maxima for generic data, including all finer splits.
+
+For completeness, there is a further restriction on general-position complex matrices from the elliptic construction of \cite[\S\S2.2--2.4]{Zheng}. On the marked elliptic quartic \(E\) the complementary-minor map on \(\operatorname{Pic}^4(E)\) has degree two onto a line, with involution \(L\mapsto\mathcal O_E(\Delta_E)\otimes L^{-1}\), where \(\Delta_E\) is the sum of the eight marked points. The initial bundle in that construction satisfies \(L_0^{\otimes2}\not\simeq\mathcal O_E(\Delta_E)\). It is therefore unramified. On the real circle of the construction this gives a local homeomorphism onto a two-sided real interval in the chart of its nonzero normalizing minor. Local unitary representatives through the original matrix follow from the positive diagonal normalization in \cite[(2.11)]{Zheng}, taking continuous local frames equal to the initial ones at \(L_0\). In the normalized coordinates the entries of \(v(U)\) are the complementary-minor ratios, up to fixed signs. Thus there is a local variation \(v(U(t))=v(U)+t d\), \(d\ne0\). By \eqref{eq:exp} a local maximum there requires
+\[
+        \Re\!\left(c\sum_{1\le |I|=|J|<4}a_{I^c}b_J\,d_{I,J}\right)=0 .
+\]
+If this holds the entire interval has the same support, excluding strictness even modulo phases. For fixed such \(U\) this is a proper real algebraic condition on the spectra and phase, since the monomials are distinct. The exceptional set can depend on \(U\).
+
+Two elementary obstructions explain the difficulty in extending the order-three proof. First freeze rows off a three-set \(I\) and move the three-coordinate rotation to \(A\). When \(X_{I^c,I^c}\) is invertible the effective partner is \(B_{II}-B_{I,I^c}X_{I^c,I^c}^{-1}B_{I^c,I}\). For the unitary four-cycle \(Be_j=e_{j+1}\), \(I=\{1,2,3\}\) and \(a_4=2\), this is the shift \(e_1\mapsto e_2\mapsto e_3\mapsto-e_1/2\). Its two Gram matrices have \(1/4\) at different positions. Even the ordinary principal compression is a nonzero nilpotent. Second, a spectral deformation has the opposite curvature from a maximum principle for a putative positive gap. When only one eigenvalue varies, \(\Re(cd_U)-\max_\pi\Re(cz_\pi)\) is the minimum of real affine functions, hence concave. At \(U=F_3,\ a=(\lambda,0,0),\ b=(1,\omega,\omega^2),\ c=1\), the determinant is one by \eqref{eq:exp}, whereas the corners are \(1+\lambda b_j^{-1}\). The gap has a strict maximum at zero, since for \(\lambda\ne0\) the three real parts \(\Re(\lambda b_j^{-1})\) sum to zero and cannot all vanish. A simultaneous M\"obius map as in Corollary~\ref{cor:circle} preserves rank and distinctness away from poles. At a pole a compression can again lose normality.
+
+\section{Concluding remarks and open problems}\label{sec:open}
+
+The pentagon separates the unitary and real squared-minor hulls using five coordinates of the second compound. Does \(L(U)\le27/25\) hold for every \(U\in U(5)\)? Theorem~\ref{th:circ} settles the circulant case and \eqref{eq:radial} controls inward directions at those maximizers. The remaining issue is a comparison with general noncirculant matrices, including the possible equality orbits. For Tao's form, Theorems~\ref{th:equality} and~\ref{th:stratum} identify the whole equality set algebraically and its local dimension at transverse points. What is the largest dimension of a stratum of \(Z=1\), and which rank-two forms arise at the singular points?
+
+For determinant containment, the first multiplicity triple with no singleton is \((2,2,2)\). Does every such flag admit a static thinning? The positive weights in \eqref{eq:pauliweights} persist under small perturbations, and the coordinate rule \eqref{eq:twomeet} applies to another family. Neither result controls every flag. The baseline law in Theorem~\ref{th:pauli} explains exactly what is lost when only the marginals in Lyons's Question~10.1 are specified. The finite disjoint-coupling question is open in general. A universal static theorem would answer it, while deriving static thinning from a three-marginal coupling would require an additional argument about the middle levels. More generally the inequalities \eqref{eq:dual} give a finite-dimensional formulation for every choice of multiplicities.
+
+Unrestricted \eqref{eq:mdo} remains open beginning in order five. Even at \(V_5\) the full range of simple spectra is unresolved. Theorem~\ref{th:rank} shows why identifying an arbitrary separating hyperplane with a single determinant direction is restrictive. On the variational side the outstanding order-four local problem concerns irreducible nonmonomial, possibly suboptimal, maxima for generic data. Every separate pivot disk can have negative curvature at a saddle already in order three. Any test based on second derivatives must therefore account for coupled variations.
+
+\paragraph*{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\bibitem{BMP}
+N.~Bebiano, J.~K.~Merikoski and J.~da Provid\^encia,
+\doi{10.1080/03081088708817750}{On a conjecture of G.~N.~de Oliveira on determinants},
+\emph{Linear Multilinear Algebra} \textbf{20} (1987), no.~2, 167--170.
+
+\bibitem{BP}
+N.~Bebiano and J.~P.~da Provid\^encia,
+\doi{10.3390/math13050711}{Revisiting the Marcus--de Oliveira conjecture},
+\emph{Mathematics} \textbf{13} (2025), no.~5, article 711.
+
+\bibitem{BQ}
+N.~Bebiano and J.~F.~Queir\'o,
+\doi{10.1016/0024-3795(85)90231-9}{The determinant of the sum of two normal matrices with prescribed eigenvalues},
+\emph{Linear Algebra Appl.} \textbf{71} (1985), 23--28.
+
+\bibitem{Oliveira}
+G.~N.~de Oliveira,
+\doi{10.1080/03081087.1982.11882087}{Normal matrices} (research problem),
+\emph{Linear Multilinear Algebra} \textbf{12} (1982), no.~2, 153--154.
+
+\bibitem{DruryComp}
+S.~W.~Drury,
+\doi{10.1016/0024-3795(92)90296-M}{A counterexample to a question of Merikoski and Virtanen on the compounds of unitary matrices},
+\emph{Linear Algebra Appl.} \textbf{168} (1992), 251--257.
+
+\bibitem{DruryHouse}
+S.~W.~Drury,
+\doi{10.1016/S0024-3795(99)00173-1}{OMC for Householder reflections},
+\emph{Linear Algebra Appl.} \textbf{298} (1999), nos.~1--3, 159--169.
+
+\bibitem{DruryEH}
+S.~W.~Drury,
+\doi{10.13001/1081-3810.1239}{Essentially Hermitian matrices revisited},
+\emph{Electron. J. Linear Algebra} \textbf{15} (2006), 285--296.
+
+\bibitem{DruryU}
+S.~W.~Drury,
+\doi{10.1016/j.laa.2006.10.022}{OMC for scalar multiples of unitaries},
+\emph{Linear Algebra Appl.} \textbf{422} (2007), no.~1, 318--325.
+
+\bibitem{DruryCalc}
+S.~W.~Drury,
+\doi{10.1016/j.laa.2007.11.007}{Symbolic calculus of operators with unit numerical radius},
+\emph{Linear Algebra Appl.} \textbf{428} (2008), nos.~8--9, 2061--2069.
+
+\bibitem{Eriksson}
+L.~Eriksson,
+\href{https://airr.science/papers/ARR-2026-5B9HFZVHVM8NDS5N/}{The squared-minor polytope hierarchy for the Marcus--de Oliveira conjecture: refutation of orthogonal convex hull lifting for all \(n\ge6\) via Tao's \(S_6\) and \(\operatorname{Out}(S_6)\), exact \(\Spin(6)\cong SU(4)\) spectral projector decomposition, and universal DFT permutation measures},
+preprint, AIRR.SCIENCE, December 8, 2026, \mbox{ARR-2026-5B9HFZVHVM8NDS5N}.
+
+\bibitem{Fiedler}
+M.~Fiedler,
+\doi{10.1090/S0002-9939-1971-0286814-1}{Bounds for the determinant of the sum of Hermitian matrices},
+\emph{Proc. Amer. Math. Soc.} \textbf{30} (1971), no.~1, 27--31.
+
+\bibitem{Kov}
+A.~Kova\v{c}ec,
+\doi{10.1016/0024-3795(94)90107-4}{On a conjecture of Marcus and de Oliveira},
+\emph{Linear Algebra Appl.} \textbf{201} (1994), 91--97.
+
+\bibitem{KovNew}
+A.~Kova\v{c}ec,
+\href{https://www.mat.uc.pt/preprints/ps/p2611.pdf}{A large polygonal region contained in a simply connected Marcus de Oliveira region},
+DMUC Preprint 26--11, 2026.
+
+\bibitem{Lyons}
+R.~Lyons,
+\doi{10.1007/s10240-003-0016-0}{Determinantal probability measures},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{98} (2003), 167--212.
+
+\bibitem{Marcus}
+M.~Marcus,
+\doi{10.1512/iumj.1973.22.22094}{Derivations, Pl\"ucker relations, and the numerical range},
+\emph{Indiana Univ. Math. J.} \textbf{22} (1973), no.~12, 1137--1149.
+
+\bibitem{Mulero}
+J.~I.~Mulero-Mart\'inez,
+\doi{10.1016/j.laa.2026.03.019}{A variational framework for determinantal inequalities of normal matrices: successes and obstructions},
+\emph{Linear Algebra Appl.} \textbf{740} (2026), 19--38.
+
+\bibitem{Shitov}
+Y.~N.~Shitov,
+\doi{10.4213/im9292e}{A further sufficient condition for the determinantal conjecture},
+\emph{Izv. Math.} \textbf{89} (2025), no.~4, 862--869.
+
+\bibitem{Tao}
+T.~Tao,
+\doi{10.4310/MRL.2004.v11.n2.a8}{Fuglede's conjecture is false in 5 and higher dimensions},
+\emph{Math. Res. Lett.} \textbf{11} (2004), nos.~2--3, 251--258.
+
+\bibitem{Zheng}
+D.~Zheng,
+\doi{10.13140/RG.2.2.36790.25923}{The Marcus--de Oliveira conjecture for \(n=4\)},
+preprint, October 2026.
+\end{thebibliography}
+\end{document}

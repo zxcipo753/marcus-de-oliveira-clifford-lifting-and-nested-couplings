@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this preprint or verification suite, please cite it as below."
+type: article
+title: "Clifford Obstructions to Orthogonal Squared-Minor Lifting and Nested Plücker Couplings for the Marcus–de Oliveira Conjecture"
+version: "1.0.0"
+date-released: "2026-12-11"
+authors:
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/zxcipo753/marcus-de-oliveira-clifford-lifting-and-nested-couplings"
+keywords:
+  - "Marcus-de Oliveira conjecture"
+  - "normal matrices"
+  - "compound matrices"
+  - "Clifford algebra"
+  - "Plucker coordinates"
+  - "determinantal probability measures"
